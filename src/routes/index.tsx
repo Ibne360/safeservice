@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { ProductCard } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
 import { bannersQuery, categoriesQuery, categoryTree, productsQuery, settingsQuery } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
 
@@ -93,11 +94,11 @@ function Hero() {
           {list.length > 1 && (
             <div className="mt-8 flex gap-1.5">
               {list.map((b, i) => (
-                <button type="button"
+                <Button type="button" variant="ghost"
                   key={b.id}
                   aria-label={`Banner ${i + 1}`}
                   onClick={() => setIndex(i)}
-                  className={`h-2 rounded-full transition-all ${i === index ? "w-8 bg-primary" : "w-3 bg-hero-foreground/40"}`}
+                  className={`h-2 min-h-0 rounded-full p-0 transition-all ${i === index ? "w-8 bg-primary hover:bg-primary" : "w-3 bg-hero-foreground/40 hover:bg-hero-foreground/60"}`}
                 />
               ))}
             </div>

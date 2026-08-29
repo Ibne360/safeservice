@@ -92,13 +92,13 @@ function ProductPage() {
             {images.length > 1 && (
               <div className="mt-3 flex gap-3 overflow-x-auto">
                 {images.map((img, i) => (
-                  <button
+                  <Button type="button" variant="ghost"
                     key={img}
                     onClick={() => setActive(i)}
-                    className={`size-20 shrink-0 overflow-hidden rounded-xl border ${i === active ? "border-primary" : "border-border"}`}
+                    className={`size-20 shrink-0 overflow-hidden rounded-xl border p-0 ${i === active ? "border-primary" : "border-border"}`}
                   >
                     <img src={img} alt="" className="size-full object-cover" />
-                  </button>
+                  </Button>
                 ))}
               </div>
             )}

@@ -12,6 +12,8 @@ export const LANGUAGES: { code: Language; label: string; flag: string; dir: "ltr
   { code: "fr", label: "Français", flag: "🇫🇷", dir: "ltr" },
 ];
 
+const DEFAULT_LANGUAGE = { code: "bn" as Language, label: "বাংলা", flag: "🇧🇩", dir: "ltr" as const };
+
 const messages = {
   bn: {
     search: "সার্ভিস খুঁজুন...", menu: "মেনু", language: "ভাষা নির্বাচন", darkMode: "ডার্ক মোড", lightMode: "লাইট মোড",
@@ -69,7 +71,7 @@ export function SitePreferencesProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   useEffect(() => {
-    const current = LANGUAGES.find((item) => item.code === language) ?? LANGUAGES[0];
+    const current = LANGUAGES.find((item) => item.code === language) ?? DEFAULT_LANGUAGE;
     document.documentElement.lang = language;
     document.documentElement.dir = current.dir;
     window.localStorage.setItem("safe-service-language", language);

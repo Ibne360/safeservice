@@ -6,7 +6,7 @@ import { LANGUAGES, useSitePreferences } from "@/lib/site-preferences";
 
 export function SiteControls() {
   const { language, setLanguage, theme, setTheme, t } = useSitePreferences();
-  const current = LANGUAGES.find((item) => item.code === language) ?? LANGUAGES[0];
+  const current = LANGUAGES.find((item) => item.code === language) ?? { flag: "🇧🇩" };
 
   return (
     <div className="flex shrink-0 items-center gap-1">
