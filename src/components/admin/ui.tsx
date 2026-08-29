@@ -133,7 +133,7 @@ export function ImageField({
         <input
           ref={inputRef}
           type="file"
-          accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml"
+          accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
           className="sr-only"
           onChange={(event) => {
             const file = event.target.files?.[0];
