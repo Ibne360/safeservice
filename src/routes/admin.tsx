@@ -147,7 +147,7 @@ function AdminLayout() {
 
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-30 grid h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-admin-border bg-admin-panel/95 px-3 backdrop-blur sm:px-6">
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileNav(true)} aria-label="Open navigation">
+          <Button variant="ghost" size="icon" className="text-admin-workspace-foreground hover:bg-admin-workspace lg:hidden" onClick={() => setMobileNav(true)} aria-label="Open navigation">
             <Menu className="size-5" />
           </Button>
           <div className="flex min-w-0 items-center gap-2 text-sm">
@@ -155,7 +155,7 @@ function AdminLayout() {
             <span className="hidden text-admin-border sm:inline">/</span>
             <span className="truncate font-semibold">{currentTitle}</span>
           </div>
-          <Button asChild variant="outline" size="sm" className="shrink-0">
+          <Button asChild variant="outline" size="sm" className="shrink-0 border-admin-border bg-admin-panel text-admin-workspace-foreground hover:bg-admin-workspace hover:text-admin-workspace-foreground">
             <Link to="/" target="_blank">View site <ExternalLink className="size-3.5" /></Link>
           </Button>
         </header>
