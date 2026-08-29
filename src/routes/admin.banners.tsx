@@ -73,7 +73,7 @@ function BannersAdmin() {
           onDelete={() => remove.mutate(banner.id)}
         />
       ))}
-      {(banners ?? []).length === 0 && <p className="text-sm text-muted-foreground">কোনো ব্যানার নেই।</p>}
+      {(banners ?? []).length === 0 && <p className="text-sm text-admin-muted">কোনো ব্যানার নেই।</p>}
     </div>
   );
 }

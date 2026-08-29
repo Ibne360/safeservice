@@ -16,7 +16,6 @@ import {
   Toggle,
 } from "@/components/admin/ui";
 import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
 import { categoriesQuery, productImages, productsQuery, type Category, type Product } from "@/lib/site-data";
 
 export const Route = createFileRoute("/admin/products")({
