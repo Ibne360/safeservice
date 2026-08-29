@@ -1,8 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 import { ProductCard } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
 import { categoriesQuery, productsQuery } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
 
@@ -28,11 +30,20 @@ function CategoryPage() {
   const { data: categories } = useQuery(categoriesQuery);
   const { data: products } = useQuery(productsQuery);
   const { t } = useSitePreferences();
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
 
   const category = (categories ?? []).find((c) => c.slug === slug);
   const children = (categories ?? []).filter((c) => c.parent_id === category?.id);
-  const ids = category ? [category.id, ...children.map((c) => c.id)] : [];
+  const ids = selectedCategoryId
+    ? [selectedCategoryId]
+    : category
+      ? [category.id, ...children.map((c) => c.id)]
+      : [];
   const items = (products ?? []).filter((p) => p.category_id && ids.includes(p.category_id));
+
+  useEffect(() => {
+    setSelectedCategoryId(null);
+  }, [slug]);
 
   return (
     <SiteLayout>
@@ -60,16 +71,25 @@ function CategoryPage() {
         {!category?.image_url && category?.description && <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{category.description}</p>}
 
         {children.length > 0 && (
-          <div className="mt-6 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap gap-2" aria-label="Service categories">
+            <Button
+              type="button"
+              variant={selectedCategoryId === null ? "default" : "outline"}
+              onClick={() => setSelectedCategoryId(null)}
+              className="rounded-full"
+            >
+              সব
+            </Button>
             {children.map((c) => (
-              <Link
+              <Button
                 key={c.id}
-                to="/category/$slug"
-                params={{ slug: c.slug }}
-                className="rounded-full border border-border px-4 py-1.5 text-sm text-muted-foreground hover:border-primary/60 hover:text-primary"
+                type="button"
+                variant={selectedCategoryId === c.id ? "default" : "outline"}
+                onClick={() => setSelectedCategoryId(c.id)}
+                className="rounded-full"
               >
                 {c.name}
-              </Link>
+              </Button>
             ))}
           </div>
         )}
