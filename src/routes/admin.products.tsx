@@ -143,15 +143,23 @@ function ProductEditor({
   }
 
   return (
-    <section className="rounded-lg border border-border bg-card shadow-sm">
-      <header className="flex items-center justify-between gap-3 p-4">
-        <Button variant="ghost" onClick={() => setOpen((v) => !v)} className="h-auto min-w-0 justify-start px-0 text-left hover:bg-transparent">
-          <ChevronDown className={`size-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
-          <span className="truncate font-admin-display text-base font-semibold">{form.title}</span>
-          {!form.is_active && <span className="text-xs text-muted-foreground">(inactive)</span>}
-        </Button>
+    <section className="overflow-hidden rounded-xl border border-admin-border bg-admin-panel text-admin-workspace-foreground shadow-sm">
+      <header className="flex items-center justify-between gap-3 p-3 sm:p-4">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="flex min-w-0 flex-1 items-center gap-2 text-left"
+        >
+          <ChevronDown className={`size-4 shrink-0 text-admin-muted transition-transform ${open ? "rotate-180" : ""}`} />
+          <span className="truncate font-admin-display text-[15px] font-semibold">{form.title}</span>
+          {!form.is_active && (
+            <span className="shrink-0 rounded-full border border-admin-border px-2 py-0.5 text-[10px] font-semibold text-admin-muted">
+              inactive
+            </span>
+          )}
+        </button>
         <div className="flex shrink-0 gap-2">
-          <GhostButton onClick={onDelete}>
+          <GhostButton onClick={onDelete} aria-label="Delete" className="px-2.5">
             <Trash2 className="size-4" />
           </GhostButton>
           <PrimaryButton onClick={save}>Save</PrimaryButton>
@@ -159,7 +167,7 @@ function ProductEditor({
       </header>
 
       {open && (
-        <div className="grid gap-4 border-t border-border p-4 sm:grid-cols-2">
+        <div className="grid gap-4 border-t border-admin-border p-4 sm:grid-cols-2 sm:p-5">
           <Field label="Title">
             <TextInput value={form.title} onChange={(e) => set("title", e.target.value)} />
           </Field>
