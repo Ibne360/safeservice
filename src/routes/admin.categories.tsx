@@ -186,7 +186,7 @@ function CategoryEditor({
         <Field label="Sort order">
           <TextInput type="number" value={form.sort_order} onChange={(e) => set("sort_order", Number(e.target.value))} />
         </Field>
-        <ImageField label="Image" value={form.image_url ?? ""} onChange={(v) => set("image_url", v)} />
+        <ImageField label="Image" value={form.image_url ?? ""} onChange={(v) => set("image_url", v)} hint="Category banner: 1920×1080 px (16:9), max 10MB" />
         <Field label="Description">
           <TextArea rows={2} value={form.description ?? ""} onChange={(e) => set("description", e.target.value)} />
         </Field>
