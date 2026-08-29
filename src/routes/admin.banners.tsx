@@ -59,7 +59,7 @@ function BannersAdmin() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-2xl font-bold">Hero banners</h1>
+        <div><h1 className="font-admin-display text-2xl font-bold">Hero banners</h1><p className="mt-1 text-sm text-admin-muted">Homepage promotion slides ও action button পরিচালনা করুন।</p></div>
         <PrimaryButton onClick={() => create.mutate()}>
           <Plus className="size-4" /> Add banner
         </PrimaryButton>

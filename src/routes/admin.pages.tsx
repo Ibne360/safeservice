@@ -72,7 +72,7 @@ function PagesAdmin() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl font-bold">Pages</h1>
+      <div><h1 className="font-admin-display text-2xl font-bold">Pages</h1><p className="mt-1 text-sm text-admin-muted">Policy, FAQ ও informational page content সম্পাদনা করুন।</p></div>
 
       <AdminCard title="Add page">
         <div className="flex flex-wrap items-end gap-3">

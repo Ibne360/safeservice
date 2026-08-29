@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
-import { ExternalLink, FileText, Image, LayoutDashboard, LogOut, Menu, PackageOpen, Tags, X } from "lucide-react";
+import { ExternalLink, FileText, Image, LayoutDashboard, LogOut, Menu, PackageOpen, Tags } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -41,7 +41,7 @@ const PAGE_TITLES: Record<string, string> = {
 
 function AdminLayout() {
   const queryClient = useQueryClient();
-  const [session, setSession] = useState<{ userId: string; email?: string } | null>(null);
+  const [session, setSession] = useState<{ userId: string; email: string | undefined } | null>(null);
   const [ready, setReady] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
   const location = useLocation();
@@ -63,6 +63,7 @@ function AdminLayout() {
     queryKey: ["is-admin", session?.userId],
     enabled: !!session,
     queryFn: async () => {
+      if (!session) return false;
       const { data, error } = await supabase
         .from("user_roles")
         .select("role")
