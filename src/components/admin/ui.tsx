@@ -1,6 +1,10 @@
-import type { ReactNode } from "react";
+import { ImagePlus, Loader2 } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { uploadImageToR2 } from "@/lib/r2-upload.functions";
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
@@ -101,12 +105,46 @@ export function ImageField({
   onChange: (v: string) => void;
   hint?: string;
 }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+  const uploadImage = useServerFn(uploadImageToR2);
+
+  async function upload(file: File) {
+    const formData = new FormData();
+    formData.set("file", file);
+    formData.set("folder", "images");
+    setUploading(true);
+    try {
+      const result = await uploadImage({ data: formData });
+      onChange(result.url);
+      toast.success("R2-তে image upload হয়েছে");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Upload ব্যর্থ হয়েছে");
+    } finally {
+      setUploading(false);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  }
+
   return (
-    <Field label={label} hint={hint ?? "ছবির লিংক দিন (Cloudflare R2 এর public URL)।"}>
-      <div className="flex gap-3">
+    <Field label={label} hint={hint ?? "Cloudflare R2-তে upload করুন অথবা public URL দিন।"}>
+      <div className="flex flex-wrap gap-2">
         <TextInput value={value} onChange={(e) => onChange(e.target.value)} placeholder="https://cdn.example.com/image.jpg" />
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+          className="sr-only"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file) void upload(file);
+          }}
+        />
+        <Button type="button" variant="outline" size="sm" disabled={uploading} onClick={() => inputRef.current?.click()}>
+          {uploading ? <Loader2 className="animate-spin" /> : <ImagePlus />} {uploading ? "Uploading..." : "Upload"}
+        </Button>
         {value && (
-          <img src={value} alt="" className="size-10 shrink-0 rounded-lg border border-border object-cover" />
+          <img src={value} alt="Uploaded preview" className="size-9 shrink-0 rounded-md border border-border object-cover" />
         )}
       </div>
     </Field>
