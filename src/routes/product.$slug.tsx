@@ -113,11 +113,8 @@ function ProductPage() {
             <h1 className="mt-3 break-words font-display text-3xl font-bold leading-tight sm:text-4xl">{product.title}</h1>
             {product.short_description && <p className="mt-3 text-muted-foreground">{product.short_description}</p>}
 
-            <div className="mt-6 flex items-end gap-3">
-              <span className="font-display text-3xl font-bold text-primary">{formatPrice(product, language, t("priceContact"))}</span>
-              {product.old_price != null && (
-                <span className="pb-1 text-sm text-muted-foreground line-through">৳{Number(product.old_price)}</span>
-              )}
+            <div className="mt-6">
+              <span className="font-display text-xl font-semibold text-primary">{t("priceContact")}</span>
             </div>
             {product.price_note && <p className="mt-1 text-xs text-muted-foreground">{product.price_note}</p>}
 
