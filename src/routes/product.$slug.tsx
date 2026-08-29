@@ -157,13 +157,13 @@ function ProductPage() {
 
         <div className="mt-14 border-t border-border pt-8">
           <div className="flex gap-2 overflow-x-auto pb-1">
-            {(["description", "additional"] as const).map((t) => (
+            {(["description", "additional"] as const).map((tabName) => (
               <Button type="button" variant="ghost"
-                key={t}
-                onClick={() => setTab(t)}
-                className={`shrink-0 rounded-full px-4 py-2 text-sm ${tab === t ? "bg-secondary text-foreground" : "text-muted-foreground"}`}
+                key={tabName}
+                onClick={() => setTab(tabName)}
+                className={`shrink-0 rounded-full px-4 py-2 text-sm ${tab === tabName ? "bg-secondary text-foreground" : "text-muted-foreground"}`}
               >
-                {t === "description" ? useSitePreferencesLabel("description") : useSitePreferencesLabel("additional")}
+                {t(tabName)}
               </Button>
             ))}
           </div>
@@ -187,9 +187,4 @@ function ProductPage() {
       </div>
     </SiteLayout>
   );
-}
-
-function useSitePreferencesLabel(key: "description" | "additional") {
-  const { t } = useSitePreferences();
-  return t(key);
 }
