@@ -57,6 +57,11 @@
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-border: var(--hero-border);
   --color-hero-surface: var(--hero-surface);
+  --color-logo: var(--logo);
+  --color-logo-shield: var(--logo-shield);
+  --color-logo-line: var(--logo-line);
+  --color-logo-letter: var(--logo-letter);
+  --color-logo-spark: var(--logo-spark);
   --color-admin-shell: var(--admin-shell);
   --color-admin-shell-foreground: var(--admin-shell-foreground);
   --color-admin-shell-muted: var(--admin-shell-muted);
@@ -118,6 +123,11 @@
   --hero-foreground: oklch(0.88 0.01 250);
   --hero-border: oklch(1 0 0 / 0.22);
   --hero-surface: oklch(0.16 0.014 255 / 0.58);
+  --logo: oklch(0.18 0.025 155);
+  --logo-shield: oklch(0.63 0.18 150);
+  --logo-line: oklch(0.92 0.08 150);
+  --logo-letter: oklch(0.99 0.005 150);
+  --logo-spark: oklch(0.8 0.15 78);
   --admin-shell: oklch(0.18 0.012 145);
   --admin-shell-foreground: oklch(0.94 0.012 145);
   --admin-shell-muted: oklch(0.67 0.018 145);
@@ -174,6 +184,11 @@
   --hero-foreground: oklch(0.88 0.01 250);
   --hero-border: oklch(1 0 0 / 0.22);
   --hero-surface: oklch(0.12 0.012 255 / 0.58);
+  --logo: oklch(0.15 0.025 155);
+  --logo-shield: oklch(0.74 0.19 150);
+  --logo-line: oklch(0.92 0.08 150);
+  --logo-letter: oklch(0.99 0.005 150);
+  --logo-spark: oklch(0.8 0.15 78);
   --admin-shell: oklch(0.18 0.012 145);
   --admin-shell-foreground: oklch(0.94 0.012 145);
   --admin-shell-muted: oklch(0.67 0.018 145);
