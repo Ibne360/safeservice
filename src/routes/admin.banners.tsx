@@ -109,8 +109,8 @@ function BannerEditor({
         <Field label="Subtitle">
           <TextInput value={form.subtitle ?? ""} onChange={(e) => set("subtitle", e.target.value)} />
         </Field>
-        <ImageField label="Image" value={form.image_url ?? ""} onChange={(v) => set("image_url", v)} />
-        <ImageField label="Mobile image" value={form.mobile_image_url ?? ""} onChange={(v) => set("mobile_image_url", v)} />
+        <ImageField label="Image" value={form.image_url ?? ""} onChange={(v) => set("image_url", v)} hint="Hero banner: 1920×1080 px (16:9), max 10MB" />
+        <ImageField label="Mobile image" value={form.mobile_image_url ?? ""} onChange={(v) => set("mobile_image_url", v)} hint="Mobile hero: 640×960 px (9:16 portrait), max 10MB" />
         <Field label="Button 1 label">
           <TextInput value={form.primary_button_label ?? ""} onChange={(e) => set("primary_button_label", e.target.value)} />
         </Field>

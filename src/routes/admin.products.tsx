@@ -215,7 +215,7 @@ function ProductEditor({
                 label="Add image from device"
                 value=""
                 onChange={(url) => setImagesText((current) => [current.trim(), url].filter(Boolean).join("\n"))}
-                hint="Upload শেষ হলে URL উপরের image list-এ যোগ হবে।"
+                hint="Product card: 1200×900 px (4:3), max 10MB। Upload শেষ হলে URL উপরের image list-এ যোগ হবে।"
               />
             </div>
           </div>
