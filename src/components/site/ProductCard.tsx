@@ -5,7 +5,7 @@ import { useSitePreferences } from "@/lib/site-preferences";
 
 export function ProductCard({ product }: { product: Product }) {
   const image = productImages(product)[0];
-  const { language, t } = useSitePreferences();
+  const { t } = useSitePreferences();
 
   return (
     <Link
