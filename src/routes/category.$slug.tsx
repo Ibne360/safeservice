@@ -36,6 +36,19 @@ function CategoryPage() {
 
   return (
     <SiteLayout>
+      {category?.image_url && (
+        <section className="relative isolate min-h-72 overflow-hidden border-b border-border sm:min-h-80">
+          <img src={category.image_url} alt="" width={1536} height={864} className="absolute inset-0 -z-20 size-full object-cover" />
+          <div className="absolute inset-0 -z-10 bg-hero-overlay" />
+          <div className="mx-auto flex min-h-72 w-full max-w-7xl items-center px-4 py-12 sm:min-h-80 sm:px-6">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold uppercase text-primary">Digital advertising</p>
+              <h1 className="mt-3 font-display text-4xl font-bold text-hero-strong sm:text-5xl">{category.name}</h1>
+              {category.description && <p className="mt-3 text-sm leading-relaxed text-hero-foreground sm:text-base">{category.description}</p>}
+            </div>
+          </div>
+        </section>
+      )}
       <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
         <nav className="text-xs text-muted-foreground">
           <Link to="/" className="hover:text-primary">
@@ -43,8 +56,8 @@ function CategoryPage() {
           </Link>{" "}
           / <span className="text-foreground">{category?.name ?? slug}</span>
         </nav>
-        <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl">{category?.name ?? slug}</h1>
-        {category?.description && <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{category.description}</p>}
+        {!category?.image_url && <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl">{category?.name ?? slug}</h1>}
+        {!category?.image_url && category?.description && <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{category.description}</p>}
 
         {children.length > 0 && (
           <div className="mt-6 flex flex-wrap gap-2">

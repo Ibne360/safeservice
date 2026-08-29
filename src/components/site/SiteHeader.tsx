@@ -46,9 +46,7 @@ export function SiteHeader() {
           ) : (
             <BrandMark />
           )}
-          <span className="truncate font-display text-base font-semibold sm:text-lg">
-            {settings?.logo_text ?? settings?.site_name ?? "Safe Service"}
-          </span>
+          <span className="truncate font-display text-lg font-bold sm:text-xl">Safe</span>
         </Link>
 
         <nav className="mx-auto hidden min-w-0 items-center gap-0.5 lg:flex">
