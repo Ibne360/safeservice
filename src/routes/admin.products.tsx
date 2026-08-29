@@ -8,6 +8,7 @@ import {
   AdminCard,
   Field,
   GhostButton,
+  ImageField,
   PrimaryButton,
   SelectInput,
   TextArea,
@@ -209,6 +210,14 @@ function ProductEditor({
             <Field label="Images" hint="প্রতি লাইনে একটি ছবির লিংক (Cloudflare R2 public URL)।">
               <TextArea value={imagesText} onChange={(e) => setImagesText(e.target.value)} />
             </Field>
+            <div className="mt-3 max-w-md">
+              <ImageField
+                label="Add image from device"
+                value=""
+                onChange={(url) => setImagesText((current) => [current.trim(), url].filter(Boolean).join("\n"))}
+                hint="Upload শেষ হলে URL উপরের image list-এ যোগ হবে।"
+              />
+            </div>
           </div>
           <div className="sm:col-span-2">
             <Field label="Short description">
