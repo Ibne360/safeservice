@@ -110,29 +110,42 @@ function CategoriesAdmin() {
         </div>
       </AdminCard>
 
-      {parents.map((parentCat) => (
-        <div key={parentCat.id} className="space-y-3">
-          <CategoryEditor
-            category={parentCat}
-            allParents={parents}
-            onSave={(c) => update.mutate(c)}
-            onDelete={() => remove.mutate(parentCat.id)}
-          />
-          <div className="ml-4 space-y-3 border-l border-border pl-4">
-            {(categories ?? [])
-              .filter((c) => c.parent_id === parentCat.id)
-              .map((child) => (
-                <CategoryEditor
-                  key={child.id}
-                  category={child}
-                  allParents={parents}
-                  onSave={(c) => update.mutate(c)}
-                  onDelete={() => remove.mutate(child.id)}
-                />
-              ))}
+      {parents.map((parentCat) => {
+        const children = (categories ?? []).filter((c) => c.parent_id === parentCat.id);
+        return (
+          <div key={parentCat.id} className="space-y-4">
+            <div className="flex items-center gap-3">
+              <h2 className="font-admin-display text-sm font-bold uppercase tracking-wide text-admin-muted">
+                {parentCat.name}
+              </h2>
+              <span className="h-px flex-1 bg-admin-border" />
+              <span className="text-[11px] font-semibold text-admin-muted">{children.length} sub-category</span>
+            </div>
+
+            <CategoryEditor
+              category={parentCat}
+              allParents={parents}
+              onSave={(c) => update.mutate(c)}
+              onDelete={() => remove.mutate(parentCat.id)}
+            />
+
+            {children.length > 0 && (
+              <div className="grid gap-4">
+                {children.map((child) => (
+                  <CategoryEditor
+                    key={child.id}
+                    category={child}
+                    allParents={parents}
+                    onSave={(c) => update.mutate(c)}
+                    onDelete={() => remove.mutate(child.id)}
+                    isChild
+                  />
+                ))}
+              </div>
+            )}
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -142,11 +155,13 @@ function CategoryEditor({
   allParents,
   onSave,
   onDelete,
+  isChild = false,
 }: {
   category: Category;
   allParents: Category[];
   onSave: (c: Category) => void;
   onDelete: () => void;
+  isChild?: boolean;
 }) {
   const [form, setForm] = useState(category);
   useEffect(() => setForm(category), [category]);
@@ -154,14 +169,14 @@ function CategoryEditor({
 
   return (
     <AdminCard
-      title={form.name}
+      title={isChild ? `↳ ${form.name}` : form.name}
       action={
-        <div className="flex gap-2">
-          <GhostButton onClick={onDelete}>
+        <>
+          <GhostButton onClick={onDelete} aria-label="Delete" className="px-2.5">
             <Trash2 className="size-4" />
           </GhostButton>
           <PrimaryButton onClick={() => onSave(form)}>Save</PrimaryButton>
-        </div>
+        </>
       }
     >
       <div className="grid gap-4 sm:grid-cols-2">

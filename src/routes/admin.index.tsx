@@ -58,8 +58,8 @@ function SettingsPage() {
         ].map((item) => {
           const Icon = item.icon;
           return (
-            <Link key={item.label} to={item.to} className="group rounded-lg border border-admin-border bg-admin-panel p-4 shadow-sm transition-colors hover:border-primary/40">
-              <div className="flex items-center justify-between"><p className="text-xs font-semibold text-admin-muted">{item.label}</p><Icon className="size-4 text-primary" /></div>
+            <Link key={item.label} to={item.to} className="group rounded-xl border border-admin-border bg-admin-panel p-4 text-admin-workspace-foreground shadow-sm transition-colors hover:border-admin-shell">
+              <div className="flex items-center justify-between"><p className="text-xs font-semibold text-admin-muted">{item.label}</p><Icon className="size-4 text-admin-muted" /></div>
               <div className="mt-2 flex items-end justify-between"><strong className="font-admin-display text-2xl">{item.value}</strong><ArrowRight className="size-4 text-admin-muted transition-transform group-hover:translate-x-0.5" /></div>
             </Link>
           );

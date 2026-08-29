@@ -147,7 +147,7 @@ function AdminLayout() {
 
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-30 grid h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-admin-border bg-admin-panel/95 px-3 backdrop-blur sm:px-6">
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileNav(true)} aria-label="Open navigation">
+          <Button variant="ghost" size="icon" className="text-admin-workspace-foreground hover:bg-admin-workspace lg:hidden" onClick={() => setMobileNav(true)} aria-label="Open navigation">
             <Menu className="size-5" />
           </Button>
           <div className="flex min-w-0 items-center gap-2 text-sm">
@@ -155,7 +155,7 @@ function AdminLayout() {
             <span className="hidden text-admin-border sm:inline">/</span>
             <span className="truncate font-semibold">{currentTitle}</span>
           </div>
-          <Button asChild variant="outline" size="sm" className="shrink-0">
+          <Button asChild variant="outline" size="sm" className="shrink-0 border-admin-border bg-admin-panel text-admin-workspace-foreground hover:bg-admin-workspace hover:text-admin-workspace-foreground">
             <Link to="/" target="_blank">View site <ExternalLink className="size-3.5" /></Link>
           </Button>
         </header>
@@ -168,15 +168,15 @@ function AdminLayout() {
 }
 
 function Splash({ text }: { text: string }) {
-  return <div className="grid min-h-screen place-items-center text-sm text-muted-foreground">{text}</div>;
+  return <div className="grid min-h-screen place-items-center text-sm text-admin-muted">{text}</div>;
 }
 
 function NoAccess() {
   return (
     <div className="grid min-h-screen place-items-center px-4 text-center">
       <div>
-        <h1 className="font-display text-2xl font-semibold">অ্যাক্সেস নেই</h1>
-        <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+        <h1 className="font-admin-display text-2xl font-semibold">অ্যাক্সেস নেই</h1>
+        <p className="mt-2 max-w-sm text-sm text-admin-muted">
           এই অ্যাকাউন্টটি অ্যাডমিন নয়। ডাটাবেসের user_roles টেবিলে আপনার ইউজার আইডির জন্য admin রোল যোগ করুন।
         </p>
         <Button
@@ -225,7 +225,7 @@ function LoginForm() {
     <div className="grid min-h-screen place-items-center bg-admin-workspace px-4 font-admin-body">
       <form onSubmit={submit} className="w-full max-w-sm rounded-lg border border-admin-border bg-admin-panel p-6 shadow-xl">
         <div className="mb-5 flex items-center gap-3"><BrandMark /><div><h1 className="font-admin-display text-xl font-bold">Admin panel</h1><p className="text-xs text-admin-muted">Safe Service workspace</p></div></div>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1 text-sm text-admin-muted">
           {mode === "signin" ? "সাইন ইন করে প্যানেলে ঢুকুন" : "প্রথমবারের জন্য অ্যাকাউন্ট তৈরি করুন"}
         </p>
         <div className="mt-5 space-y-3">
@@ -251,7 +251,7 @@ function LoginForm() {
           type="button"
           variant="ghost"
           onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-          className="mt-3 w-full text-xs text-muted-foreground"
+          className="mt-3 w-full text-xs text-admin-muted"
         >
           {mode === "signin" ? "অ্যাকাউন্ট নেই? তৈরি করুন" : "আগেই অ্যাকাউন্ট আছে? সাইন ইন করুন"}
         </Button>

@@ -3,21 +3,20 @@ import { useRef, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
 import { uploadImageToR2 } from "@/lib/r2-upload.functions";
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-semibold text-muted-foreground">{label}</span>
+      <span className="mb-1.5 block text-xs font-semibold text-admin-muted">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-xs text-muted-foreground/80">{hint}</span>}
+      {hint && <span className="mt-1 block text-[11px] leading-relaxed text-admin-muted">{hint}</span>}
     </label>
   );
 }
 
 const base =
-  "h-9 w-full rounded-md border border-border bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/15";
+  "h-10 w-full rounded-md border border-admin-border bg-admin-panel px-3 text-sm text-admin-workspace-foreground outline-none transition-colors placeholder:text-admin-muted/70 focus:border-admin-accent focus:ring-2 focus:ring-admin-accent/25";
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${base} ${props.className ?? ""}`} />;
@@ -41,33 +40,35 @@ export function Toggle({
   label: string;
 }) {
   return (
-    <Button
+    <button
       type="button"
-      variant="ghost"
-      size="sm"
       onClick={() => onChange(!checked)}
-      className="h-8 justify-start px-0 hover:bg-transparent"
       aria-pressed={checked}
+      className="inline-flex items-center gap-2 text-sm font-medium text-admin-workspace-foreground"
     >
       <span
-        className={`relative h-5 w-9 rounded-full transition-colors ${checked ? "bg-primary" : "bg-secondary"}`}
+        className={`relative inline-block h-5 w-9 shrink-0 rounded-full transition-colors ${
+          checked ? "bg-admin-accent" : "bg-admin-border"
+        }`}
       >
         <span
-          className={`absolute top-0.5 size-4 rounded-full bg-background transition-all ${checked ? "left-4.5" : "left-0.5"}`}
+          className={`absolute top-0.5 size-4 rounded-full bg-admin-panel shadow transition-all ${
+            checked ? "left-4.5" : "left-0.5"
+          }`}
         />
       </span>
       {label}
-    </Button>
+    </button>
   );
 }
 
 export function AdminCard({ title, action, children }: { title?: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <section className="rounded-lg border border-border bg-card shadow-sm">
+    <section className="overflow-hidden rounded-xl border border-admin-border bg-admin-panel text-admin-workspace-foreground shadow-sm">
       {(title || action) && (
-        <header className="flex min-h-12 items-center justify-between gap-3 border-b border-border bg-surface-2/35 px-4 py-3">
-          {title && <h2 className="font-display text-base font-semibold">{title}</h2>}
-          {action}
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-admin-border px-4 py-3 sm:px-5">
+          {title && <h2 className="min-w-0 truncate font-admin-display text-base font-semibold">{title}</h2>}
+          {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
         </header>
       )}
       <div className="p-4 sm:p-5">{children}</div>
@@ -75,21 +76,25 @@ export function AdminCard({ title, action, children }: { title?: string; action?
   );
 }
 
-export function PrimaryButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+const btnBase =
+  "inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md px-3.5 text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50";
+
+export function PrimaryButton({ className = "", ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <Button
+    <button
+      type="button"
       {...props}
-      className={props.className}
+      className={`${btnBase} bg-admin-shell text-admin-shell-foreground hover:bg-admin-shell/90 ${className}`}
     />
   );
 }
 
-export function GhostButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+export function GhostButton({ className = "", ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <Button
+    <button
+      type="button"
       {...props}
-      variant="outline"
-      className={props.className}
+      className={`${btnBase} border border-admin-border bg-admin-panel text-admin-workspace-foreground hover:bg-admin-workspace ${className}`}
     />
   );
 }
@@ -128,8 +133,12 @@ export function ImageField({
 
   return (
     <Field label={label} hint={hint ?? "Cloudflare R2-তে upload করুন অথবা public URL দিন।"}>
-      <div className="flex flex-wrap gap-2">
-        <TextInput value={value} onChange={(e) => onChange(e.target.value)} placeholder="https://cdn.example.com/image.jpg" />
+      <div className="flex items-center gap-2">
+        <TextInput
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="https://cdn.example.com/image.jpg"
+        />
         <input
           ref={inputRef}
           type="file"
@@ -140,13 +149,27 @@ export function ImageField({
             if (file) void upload(file);
           }}
         />
-        <Button type="button" variant="outline" size="sm" disabled={uploading} onClick={() => inputRef.current?.click()}>
-          {uploading ? <Loader2 className="animate-spin" /> : <ImagePlus />} {uploading ? "Uploading..." : "Upload"}
-        </Button>
+        <GhostButton disabled={uploading} onClick={() => inputRef.current?.click()}>
+          {uploading ? <Loader2 className="size-4 animate-spin" /> : <ImagePlus className="size-4" />}
+          <span className="hidden sm:inline">{uploading ? "Uploading..." : "Upload"}</span>
+        </GhostButton>
         {value && (
-          <img src={value} alt="Uploaded preview" className="size-9 shrink-0 rounded-md border border-border object-cover" />
+          <img
+            src={value}
+            alt="Uploaded preview"
+            className="size-10 shrink-0 rounded-md border border-admin-border object-cover"
+          />
         )}
       </div>
     </Field>
+  );
+}
+
+export function PageHeading({ title, description }: { title: string; description?: string }) {
+  return (
+    <div>
+      <h1 className="font-admin-display text-2xl font-bold text-admin-workspace-foreground">{title}</h1>
+      {description && <p className="mt-1 text-sm text-admin-muted">{description}</p>}
+    </div>
   );
 }
