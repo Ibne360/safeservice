@@ -53,12 +53,59 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-hero-strong: var(--hero-strong);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-border: var(--hero-border);
+  --color-hero-surface: var(--hero-surface);
   --font-display: "Bricolage Grotesque", "Hind Siliguri", ui-sans-serif, system-ui;
   --font-sans: "Hanken Grotesk", "Hind Siliguri", ui-sans-serif, system-ui;
 }
 
 :root {
   --radius: 0.75rem;
+  --background: oklch(0.985 0.004 250);
+  --foreground: oklch(0.2 0.018 255);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.955 0.008 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.018 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.018 255);
+  --primary: oklch(0.63 0.18 150);
+  --primary-foreground: oklch(0.985 0.004 150);
+  --secondary: oklch(0.94 0.01 250);
+  --secondary-foreground: oklch(0.24 0.02 255);
+  --muted: oklch(0.94 0.01 250);
+  --muted-foreground: oklch(0.48 0.02 252);
+  --accent: oklch(0.925 0.025 150);
+  --accent-foreground: oklch(0.24 0.04 150);
+  --highlight: oklch(0.79 0.145 78);
+  --highlight-foreground: oklch(0.2 0.03 78);
+  --destructive: oklch(0.58 0.21 25);
+  --destructive-foreground: oklch(0.985 0.004 250);
+  --border: oklch(0.88 0.012 250);
+  --input: oklch(0.86 0.014 250);
+  --ring: oklch(0.63 0.18 150);
+  --chart-1: oklch(0.63 0.18 150);
+  --chart-2: oklch(0.58 0.13 220);
+  --chart-3: oklch(0.72 0.145 78);
+  --chart-4: oklch(0.58 0.17 310);
+  --chart-5: oklch(0.62 0.17 25);
+  --sidebar: oklch(0.97 0.006 250);
+  --sidebar-foreground: oklch(0.2 0.018 255);
+  --sidebar-primary: oklch(0.63 0.18 150);
+  --sidebar-primary-foreground: oklch(0.985 0.004 150);
+  --sidebar-accent: oklch(0.93 0.014 250);
+  --sidebar-accent-foreground: oklch(0.24 0.02 255);
+  --sidebar-border: oklch(0.88 0.012 250);
+  --sidebar-ring: oklch(0.63 0.18 150);
+  --hero-strong: oklch(0.985 0.004 250);
+  --hero-foreground: oklch(0.88 0.01 250);
+  --hero-border: oklch(1 0 0 / 0.22);
+  --hero-surface: oklch(0.16 0.014 255 / 0.58);
+}
+
+.dark {
   --background: oklch(0.17 0.013 255);
   --foreground: oklch(0.94 0.007 250);
   --surface: oklch(0.22 0.015 256);
@@ -95,9 +142,10 @@
   --sidebar-accent-foreground: oklch(0.94 0.007 250);
   --sidebar-border: oklch(0.3 0.016 256);
   --sidebar-ring: oklch(0.83 0.183 150);
-}
-
-.dark {
+  --hero-strong: oklch(0.985 0.004 250);
+  --hero-foreground: oklch(0.88 0.01 250);
+  --hero-border: oklch(1 0 0 / 0.22);
+  --hero-surface: oklch(0.12 0.012 255 / 0.58);
   color-scheme: dark;
 }
 
@@ -107,7 +155,8 @@
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
+    overflow-x: hidden;
   }
 
   body {
@@ -115,6 +164,7 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
   h1,
@@ -122,7 +172,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 }
 
@@ -136,6 +186,20 @@
     0 24px 60px -30px oklch(0 0 0 / 0.7);
 }
 
+@utility bg-hero-overlay {
+  background: linear-gradient(90deg, oklch(0.11 0.018 255 / 0.94) 0%, oklch(0.11 0.018 255 / 0.75) 48%, oklch(0.11 0.018 255 / 0.25) 100%);
+}
+
+@utility bg-hero-fallback {
+  background:
+    linear-gradient(115deg, color-mix(in oklch, var(--color-primary) 18%, transparent), transparent 48%),
+    linear-gradient(145deg, oklch(0.15 0.02 255), oklch(0.22 0.025 235));
+}
+
+[dir="rtl"] .bg-hero-overlay {
+  background: linear-gradient(270deg, oklch(0.11 0.018 255 / 0.94) 0%, oklch(0.11 0.018 255 / 0.75) 48%, oklch(0.11 0.018 255 / 0.25) 100%);
+}
+
 @keyframes marquee-x {
   from {
     transform: translateX(0);
@@ -147,4 +211,9 @@
 
 @utility marquee {
   animation: marquee-x 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
 }

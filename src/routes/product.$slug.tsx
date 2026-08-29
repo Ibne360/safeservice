@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { ProductCard } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
 import {
   categoriesQuery,
   contactHref,
@@ -13,6 +14,7 @@ import {
   productsQuery,
   settingsQuery,
 } from "@/lib/site-data";
+import { useSitePreferences } from "@/lib/site-preferences";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
@@ -23,6 +25,8 @@ export const Route = createFileRoute("/product/$slug")({
         { name: "description", content: `${name} সার্ভিসের বিস্তারিত, দাম ও ডেলিভারি সময় দেখুন। অর্ডারে সরাসরি যোগাযোগ করুন।` },
         { property: "og:title", content: `${name} — Safe Service` },
         { property: "og:description", content: `${name} — দাম, বিস্তারিত ও অর্ডারের নিয়ম।` },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },
@@ -36,6 +40,7 @@ function ProductPage() {
   const { data: settings } = useQuery(settingsQuery);
   const [tab, setTab] = useState<"description" | "additional">("description");
   const [active, setActive] = useState(0);
+  const { language, t } = useSitePreferences();
 
   const product = (products ?? []).find((p) => p.slug === slug);
   const category = (categories ?? []).find((c) => c.id === product?.category_id);
@@ -46,7 +51,7 @@ function ProductPage() {
     return (
       <SiteLayout>
         <div className="mx-auto max-w-6xl px-4 py-24 text-center">
-          <p className="text-muted-foreground">{isLoading ? "লোড হচ্ছে..." : "সার্ভিসটি পাওয়া যায়নি।"}</p>
+          <p className="text-muted-foreground">{isLoading ? t("loading") : t("missing")}</p>
         </div>
       </SiteLayout>
     );
@@ -56,10 +61,10 @@ function ProductPage() {
 
   return (
     <SiteLayout>
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-        <nav className="text-xs text-muted-foreground">
+      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+        <nav className="overflow-hidden text-ellipsis whitespace-nowrap text-xs text-muted-foreground">
           <Link to="/" className="hover:text-primary">
-            Home
+            {t("home")}
           </Link>
           {category && (
             <>
@@ -73,7 +78,7 @@ function ProductPage() {
           <span className="text-foreground">{product.title}</span>
         </nav>
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-2">
+        <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <div className="overflow-hidden rounded-2xl border border-border bg-surface-2">
               {images[active] ? (
@@ -87,13 +92,13 @@ function ProductPage() {
             {images.length > 1 && (
               <div className="mt-3 flex gap-3 overflow-x-auto">
                 {images.map((img, i) => (
-                  <button
+                  <Button type="button" variant="ghost"
                     key={img}
                     onClick={() => setActive(i)}
-                    className={`size-20 shrink-0 overflow-hidden rounded-xl border ${i === active ? "border-primary" : "border-border"}`}
+                    className={`size-20 shrink-0 overflow-hidden rounded-xl border p-0 ${i === active ? "border-primary" : "border-border"}`}
                   >
                     <img src={img} alt="" className="size-full object-cover" />
-                  </button>
+                  </Button>
                 ))}
               </div>
             )}
@@ -105,11 +110,11 @@ function ProductPage() {
                 {product.badge}
               </span>
             )}
-            <h1 className="mt-3 font-display text-3xl font-bold leading-tight sm:text-4xl">{product.title}</h1>
+            <h1 className="mt-3 break-words font-display text-3xl font-bold leading-tight sm:text-4xl">{product.title}</h1>
             {product.short_description && <p className="mt-3 text-muted-foreground">{product.short_description}</p>}
 
             <div className="mt-6 flex items-end gap-3">
-              <span className="font-display text-3xl font-bold text-primary">{formatPrice(product)}</span>
+              <span className="font-display text-3xl font-bold text-primary">{formatPrice(product, language, t("priceContact"))}</span>
               {product.old_price != null && (
                 <span className="pb-1 text-sm text-muted-foreground line-through">৳{Number(product.old_price)}</span>
               )}
@@ -119,12 +124,11 @@ function ProductPage() {
             <div className="mt-6 space-y-2 text-sm text-muted-foreground">
               {product.delivery_time && (
                 <p className="flex items-center gap-2">
-                  <Clock className="size-4 text-primary" /> ডেলিভারি: {product.delivery_time}
+                  <Clock className="size-4 shrink-0 text-primary" /> {t("delivery")}: {product.delivery_time}
                 </p>
               )}
               <p className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-primary" /> অর্ডার করতে সরাসরি আমাদের সাথে যোগাযোগ করুন — কোনো কার্ট বা
-                অনলাইন চেকআউট নেই।
+                <ShieldCheck className="size-4 shrink-0 text-primary" /> {t("directOnly")}
               </p>
             </div>
 
@@ -135,7 +139,7 @@ function ProductPage() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
               >
-                <MessageCircle className="size-4" /> অর্ডার করতে মেসেজ করুন
+                <MessageCircle className="size-4" /> {t("messageOrder")}
               </a>
               {settings?.contact_telegram && (
                 <a
@@ -152,28 +156,28 @@ function ProductPage() {
         </div>
 
         <div className="mt-14 border-t border-border pt-8">
-          <div className="flex gap-2">
-            {(["description", "additional"] as const).map((t) => (
-              <button
-                key={t}
-                onClick={() => setTab(t)}
-                className={`rounded-full px-4 py-2 text-sm ${tab === t ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+          <div className="flex gap-2 overflow-x-auto pb-1">
+            {(["description", "additional"] as const).map((tabName) => (
+              <Button type="button" variant="ghost"
+                key={tabName}
+                onClick={() => setTab(tabName)}
+                className={`shrink-0 rounded-full px-4 py-2 text-sm ${tab === tabName ? "bg-secondary text-foreground" : "text-muted-foreground"}`}
               >
-                {t === "description" ? "Description" : "Additional information"}
-              </button>
+                {t(tabName)}
+              </Button>
             ))}
           </div>
           <div className="mt-5 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
             {tab === "description"
-              ? (product.description ?? "বিস্তারিত তথ্য শীঘ্রই যোগ করা হবে।")
-              : (product.additional_info ?? "অতিরিক্ত তথ্য নেই।")}
+              ? (product.description ?? t("comingSoon"))
+              : (product.additional_info ?? t("noAdditional"))}
           </div>
         </div>
 
         {related.length > 0 && (
           <section className="mt-16 border-t border-border pt-10">
-            <h2 className="font-display text-2xl font-semibold">আরও দেখুন</h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <h2 className="font-display text-2xl font-semibold">{t("related")}</h2>
+            <div className="mt-6 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">
               {related.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}

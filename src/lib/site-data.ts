@@ -67,10 +67,10 @@ export function productImages(product: Pick<Product, "images">): string[] {
   return [];
 }
 
-export function formatPrice(product: Pick<Product, "price" | "currency">): string {
-  if (product.price == null) return "দাম জানতে যোগাযোগ করুন";
+export function formatPrice(product: Pick<Product, "price" | "currency">, locale = "en", fallback = "দাম জানতে যোগাযোগ করুন"): string {
+  if (product.price == null) return fallback;
   const symbol = product.currency === "BDT" ? "৳" : `${product.currency} `;
-  return `${symbol}${Number(product.price).toLocaleString("en-US")}`;
+  return `${symbol}${Number(product.price).toLocaleString(locale)}`;
 }
 
 export function contactHref(settings: SiteSettings | null | undefined, productTitle?: string): string {

@@ -1,15 +1,17 @@
 import { Link } from "@tanstack/react-router";
 
 import { formatPrice, productImages, type Product } from "@/lib/site-data";
+import { useSitePreferences } from "@/lib/site-preferences";
 
 export function ProductCard({ product }: { product: Product }) {
   const image = productImages(product)[0];
+  const { language, t } = useSitePreferences();
 
   return (
     <Link
       to="/product/$slug"
       params={{ slug: product.slug }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-0.5 hover:border-primary/50 soft-glow"
+      className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card transition-all hover:-translate-y-0.5 hover:border-primary/50 soft-glow"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-surface-2">
         {image ? (
@@ -38,13 +40,13 @@ export function ProductCard({ product }: { product: Product }) {
         )}
         <div className="mt-auto flex items-end justify-between pt-3">
           <div>
-            <span className="font-display text-lg font-semibold text-primary">{formatPrice(product)}</span>
+            <span className="font-display text-lg font-semibold text-primary">{formatPrice(product, language, t("priceContact"))}</span>
             {product.old_price != null && (
               <span className="ml-2 text-xs text-muted-foreground line-through">৳{Number(product.old_price)}</span>
             )}
           </div>
           <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground group-hover:border-primary/50 group-hover:text-primary">
-            বিস্তারিত
+            {t("details")}
           </span>
         </div>
       </div>

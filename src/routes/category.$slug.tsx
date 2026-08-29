@@ -4,6 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ProductCard } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { categoriesQuery, productsQuery } from "@/lib/site-data";
+import { useSitePreferences } from "@/lib/site-preferences";
 
 export const Route = createFileRoute("/category/$slug")({
   head: ({ params }) => {
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/category/$slug")({
         { name: "description", content: `${name} ক্যাটাগরির সব ডিজিটাল সার্ভিস ও দাম দেখুন Safe Service এ।` },
         { property: "og:title", content: `${name} — Safe Service` },
         { property: "og:description", content: `${name} ক্যাটাগরির সব ডিজিটাল সার্ভিস এক জায়গায়।` },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },
@@ -24,6 +27,7 @@ function CategoryPage() {
   const { slug } = Route.useParams();
   const { data: categories } = useQuery(categoriesQuery);
   const { data: products } = useQuery(productsQuery);
+  const { t } = useSitePreferences();
 
   const category = (categories ?? []).find((c) => c.slug === slug);
   const children = (categories ?? []).filter((c) => c.parent_id === category?.id);
@@ -32,10 +36,10 @@ function CategoryPage() {
 
   return (
     <SiteLayout>
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
         <nav className="text-xs text-muted-foreground">
           <Link to="/" className="hover:text-primary">
-            Home
+            {t("home")}
           </Link>{" "}
           / <span className="text-foreground">{category?.name ?? slug}</span>
         </nav>
@@ -58,9 +62,9 @@ function CategoryPage() {
         )}
 
         {items.length === 0 ? (
-          <p className="mt-16 text-center text-muted-foreground">এই ক্যাটাগরিতে এখনো কোনো সার্ভিস যোগ করা হয়নি।</p>
+          <p className="mt-16 text-center text-muted-foreground">{t("categoryEmpty")}</p>
         ) : (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {items.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

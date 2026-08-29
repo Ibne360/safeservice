@@ -3,23 +3,25 @@ import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 
 import { categoriesQuery, pagesQuery, settingsQuery } from "@/lib/site-data";
+import { useSitePreferences } from "@/lib/site-preferences";
 
 export function SiteFooter() {
   const { data: settings } = useQuery(settingsQuery);
   const { data: pages } = useQuery(pagesQuery);
   const { data: categories } = useQuery(categoriesQuery);
   const parents = (categories ?? []).filter((c) => !c.parent_id).slice(0, 6);
+  const { t } = useSitePreferences();
 
   return (
-    <footer className="mt-24 border-t border-border bg-surface/40">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="mt-16 border-t border-border bg-surface/40 sm:mt-24">
+      <div className="mx-auto grid w-full max-w-6xl gap-9 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:py-14">
         <div>
           <h3 className="font-display text-lg font-semibold">{settings?.site_name ?? "Safe Service"}</h3>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{settings?.footer_about}</p>
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Services</h4>
+          <h4 className="text-sm font-semibold uppercase text-muted-foreground">{t("servicesFooter")}</h4>
           <ul className="mt-4 space-y-2 text-sm">
             {parents.map((c) => (
               <li key={c.id}>
@@ -30,14 +32,14 @@ export function SiteFooter() {
             ))}
             <li>
               <Link to="/services" className="text-foreground/80 hover:text-primary">
-                All services
+                {t("allServicesFooter")}
               </Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Information</h4>
+          <h4 className="text-sm font-semibold uppercase text-muted-foreground">{t("information")}</h4>
           <ul className="mt-4 space-y-2 text-sm">
             {(pages ?? []).map((p) => (
               <li key={p.id}>
@@ -48,17 +50,17 @@ export function SiteFooter() {
             ))}
             <li>
               <Link to="/contact" className="text-foreground/80 hover:text-primary">
-                Contact
+                {t("contactFooter")}
               </Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Get in touch</h4>
+          <h4 className="text-sm font-semibold uppercase text-muted-foreground">{t("getInTouch")}</h4>
           <ul className="mt-4 space-y-3 text-sm text-foreground/80">
             {settings?.contact_whatsapp && (
-              <li className="flex items-center gap-2">
+              <li className="flex min-w-0 items-center gap-2 break-all">
                 <MessageCircle className="size-4 text-primary" /> {settings.contact_whatsapp}
               </li>
             )}
