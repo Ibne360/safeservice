@@ -87,7 +87,7 @@ function CategoriesAdmin() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl font-bold">Categories</h1>
+      <div><h1 className="font-admin-display text-2xl font-bold">Categories</h1><p className="mt-1 text-sm text-admin-muted">Navigation category ও sub-category গুছিয়ে রাখুন।</p></div>
 
       <AdminCard title="Add category">
         <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">

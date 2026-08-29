@@ -15,6 +15,7 @@ import {
   Toggle,
 } from "@/components/admin/ui";
 import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
 import { categoriesQuery, productImages, productsQuery, type Category, type Product } from "@/lib/site-data";
 
 export const Route = createFileRoute("/admin/products")({
@@ -82,7 +83,7 @@ function ProductsAdmin() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl font-bold">Services</h1>
+      <div><h1 className="font-admin-display text-2xl font-bold">Services</h1><p className="mt-1 text-sm text-admin-muted">ডিজিটাল service catalog, pricing ও delivery details পরিচালনা করুন।</p></div>
 
       <AdminCard title="Add service">
         <div className="flex flex-wrap items-end gap-3">
@@ -141,13 +142,13 @@ function ProductEditor({
   }
 
   return (
-    <section className="rounded-2xl border border-border bg-card">
+    <section className="rounded-lg border border-border bg-card shadow-sm">
       <header className="flex items-center justify-between gap-3 p-4">
-        <button onClick={() => setOpen((v) => !v)} className="flex min-w-0 items-center gap-2 text-left">
+        <Button variant="ghost" onClick={() => setOpen((v) => !v)} className="h-auto min-w-0 justify-start px-0 text-left hover:bg-transparent">
           <ChevronDown className={`size-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
-          <span className="truncate font-display text-base font-semibold">{form.title}</span>
+          <span className="truncate font-admin-display text-base font-semibold">{form.title}</span>
           {!form.is_active && <span className="text-xs text-muted-foreground">(inactive)</span>}
-        </button>
+        </Button>
         <div className="flex shrink-0 gap-2">
           <GhostButton onClick={onDelete}>
             <Trash2 className="size-4" />

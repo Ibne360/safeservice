@@ -1,11 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Image, Layers3, PackageOpen, Save } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { AdminCard, Field, ImageField, PrimaryButton, TextArea, TextInput, Toggle } from "@/components/admin/ui";
 import { supabase } from "@/integrations/supabase/client";
-import { settingsQuery, type SiteSettings } from "@/lib/site-data";
+import { bannersQuery, categoriesQuery, pagesQuery, productsQuery, settingsQuery, type SiteSettings } from "@/lib/site-data";
 
 export const Route = createFileRoute("/admin/")({
   component: SettingsPage,
@@ -16,6 +17,10 @@ type Form = Partial<SiteSettings>;
 function SettingsPage() {
   const queryClient = useQueryClient();
   const { data } = useQuery(settingsQuery);
+  const { data: banners } = useQuery(bannersQuery);
+  const { data: categories } = useQuery(categoriesQuery);
+  const { data: products } = useQuery(productsQuery);
+  const { data: pages } = useQuery(pagesQuery);
   const [form, setForm] = useState<Form>({});
 
   useEffect(() => {
@@ -39,9 +44,32 @@ function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl font-bold">Site settings</h1>
+      <div>
+        <h1 className="font-admin-display text-2xl font-bold">Workspace overview</h1>
+        <p className="mt-1 text-sm text-admin-muted">সাইটের content, navigation ও contact তথ্য এক জায়গা থেকে পরিচালনা করুন।</p>
+      </div>
 
-      <AdminCard title="Brand">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          { label: "Services", value: products?.length ?? 0, to: "/admin/products" as const, icon: PackageOpen },
+          { label: "Categories", value: categories?.length ?? 0, to: "/admin/categories" as const, icon: Layers3 },
+          { label: "Banners", value: banners?.length ?? 0, to: "/admin/banners" as const, icon: Image },
+          { label: "Pages", value: pages?.length ?? 0, to: "/admin/pages" as const, icon: Layers3 },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link key={item.label} to={item.to} className="group rounded-lg border border-admin-border bg-admin-panel p-4 shadow-sm transition-colors hover:border-primary/40">
+              <div className="flex items-center justify-between"><p className="text-xs font-semibold text-admin-muted">{item.label}</p><Icon className="size-4 text-primary" /></div>
+              <div className="mt-2 flex items-end justify-between"><strong className="font-admin-display text-2xl">{item.value}</strong><ArrowRight className="size-4 text-admin-muted transition-transform group-hover:translate-x-0.5" /></div>
+            </Link>
+          );
+        })}
+      </div>
+
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.25fr)_minmax(320px,.75fr)]">
+        <div className="space-y-6">
+
+      <AdminCard title="Brand identity">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Site name">
             <TextInput value={form.site_name ?? ""} onChange={(e) => set("site_name", e.target.value)} />
@@ -75,6 +103,9 @@ function SettingsPage() {
           </Field>
         </div>
       </AdminCard>
+
+        </div>
+        <div className="space-y-6 xl:sticky xl:top-20">
 
       <AdminCard title="Contact">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -110,9 +141,11 @@ function SettingsPage() {
         </div>
       </AdminCard>
 
-      <PrimaryButton onClick={() => save.mutate()} disabled={save.isPending}>
-        {save.isPending ? "সেভ হচ্ছে..." : "Save settings"}
-      </PrimaryButton>
+          <PrimaryButton className="w-full" onClick={() => save.mutate()} disabled={save.isPending}>
+            <Save className="size-4" /> {save.isPending ? "সেভ হচ্ছে..." : "Save all settings"}
+          </PrimaryButton>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 
+import { Button } from "@/components/ui/button";
+
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</span>
+      <span className="mb-1.5 block text-xs font-semibold text-muted-foreground">{label}</span>
       {children}
       {hint && <span className="mt-1 block text-xs text-muted-foreground/80">{hint}</span>}
     </label>
@@ -11,14 +13,14 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 }
 
 const base =
-  "w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus:border-primary/60";
+  "h-9 w-full rounded-md border border-border bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/15";
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${base} ${props.className ?? ""}`} />;
 }
 
 export function TextArea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea rows={4} {...props} className={`${base} ${props.className ?? ""}`} />;
+  return <textarea rows={4} {...props} className={`${base} h-auto min-h-24 resize-y py-2 ${props.className ?? ""}`} />;
 }
 
 export function SelectInput(props: React.SelectHTMLAttributes<HTMLSelectElement>) {
@@ -35,10 +37,12 @@ export function Toggle({
   label: string;
 }) {
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      size="sm"
       onClick={() => onChange(!checked)}
-      className="flex items-center gap-2 text-sm"
+      className="h-8 justify-start px-0 hover:bg-transparent"
       aria-pressed={checked}
     >
       <span
@@ -49,38 +53,39 @@ export function Toggle({
         />
       </span>
       {label}
-    </button>
+    </Button>
   );
 }
 
 export function AdminCard({ title, action, children }: { title?: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-border bg-card p-5">
+    <section className="rounded-lg border border-border bg-card shadow-sm">
       {(title || action) && (
-        <header className="mb-4 flex items-center justify-between gap-3">
-          {title && <h2 className="font-display text-lg font-semibold">{title}</h2>}
+        <header className="flex min-h-12 items-center justify-between gap-3 border-b border-border bg-surface-2/35 px-4 py-3">
+          {title && <h2 className="font-display text-base font-semibold">{title}</h2>}
           {action}
         </header>
       )}
-      {children}
+      <div className="p-4 sm:p-5">{children}</div>
     </section>
   );
 }
 
 export function PrimaryButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button
+    <Button
       {...props}
-      className={`inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-60 ${props.className ?? ""}`}
+      className={props.className}
     />
   );
 }
 
 export function GhostButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button
+    <Button
       {...props}
-      className={`inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm text-muted-foreground hover:text-foreground ${props.className ?? ""}`}
+      variant="outline"
+      className={props.className}
     />
   );
 }
