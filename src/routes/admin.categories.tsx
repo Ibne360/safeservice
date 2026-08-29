@@ -155,11 +155,13 @@ function CategoryEditor({
   allParents,
   onSave,
   onDelete,
+  isChild = false,
 }: {
   category: Category;
   allParents: Category[];
   onSave: (c: Category) => void;
   onDelete: () => void;
+  isChild?: boolean;
 }) {
   const [form, setForm] = useState(category);
   useEffect(() => setForm(category), [category]);
@@ -167,14 +169,14 @@ function CategoryEditor({
 
   return (
     <AdminCard
-      title={form.name}
+      title={isChild ? `↳ ${form.name}` : form.name}
       action={
-        <div className="flex gap-2">
-          <GhostButton onClick={onDelete}>
+        <>
+          <GhostButton onClick={onDelete} aria-label="Delete" className="px-2.5">
             <Trash2 className="size-4" />
           </GhostButton>
           <PrimaryButton onClick={() => onSave(form)}>Save</PrimaryButton>
-        </div>
+        </>
       }
     >
       <div className="grid gap-4 sm:grid-cols-2">
