@@ -3,7 +3,11 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, Search, X } from "lucide-react";
 import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
 import { categoriesQuery, categoryTree, settingsQuery } from "@/lib/site-data";
+import { useSitePreferences } from "@/lib/site-preferences";
+import { BrandMark } from "./BrandMark";
+import { SiteControls } from "./SiteControls";
 
 export function SiteHeader() {
   const { data: settings } = useQuery(settingsQuery);
@@ -12,6 +16,7 @@ export function SiteHeader() {
   const [term, setTerm] = useState("");
   const [openMenu, setOpenMenu] = useState(false);
   const [openSearch, setOpenSearch] = useState(false);
+  const { t } = useSitePreferences();
 
   const tree = categoryTree((categories ?? []).filter((c) => c.show_in_menu));
 
@@ -22,31 +27,31 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 sm:px-6">
-        <button
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
+      <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:gap-3 sm:px-6">
+        <Button
           type="button"
-          aria-label="Menu"
+          variant="ghost"
+          size="icon"
+          aria-label={t("menu")}
           onClick={() => setOpenMenu((v) => !v)}
-          className="-ml-1 rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-foreground lg:hidden"
+          className="-ml-1 rounded-full text-muted-foreground lg:hidden"
         >
           {openMenu ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        </Button>
 
-        <Link to="/" className="flex items-center gap-2.5">
+        <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           {settings?.logo_url ? (
-            <img src={settings.logo_url} alt={settings.site_name ?? "Logo"} className="h-8 w-auto" />
+            <img src={settings.logo_url} alt={settings.site_name ?? "Safe Service"} className="h-9 w-auto max-w-28 object-contain sm:max-w-40" />
           ) : (
-            <span className="grid size-8 place-items-center rounded-lg bg-primary font-display text-base font-bold text-primary-foreground">
-              {(settings?.logo_text ?? "S").trim().charAt(0)}
-            </span>
+            <BrandMark />
           )}
-          <span className="font-display text-lg font-semibold tracking-tight">
+          <span className="truncate font-display text-base font-semibold sm:text-lg">
             {settings?.logo_text ?? settings?.site_name ?? "Safe Service"}
           </span>
         </Link>
 
-        <nav className="mx-auto hidden items-center gap-1 lg:flex">
+        <nav className="mx-auto hidden min-w-0 items-center gap-0.5 lg:flex">
           {tree.map((cat) => (
             <div key={cat.id} className="group relative">
               <Link
@@ -75,27 +80,28 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <form onSubmit={submit} className="ml-auto hidden items-center lg:flex">
+        <div className="hidden items-center gap-1 lg:flex">
+        <form onSubmit={submit} className="items-center xl:flex">
           <div className="flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 focus-within:border-primary/60">
             <Search className="size-4 text-muted-foreground" />
             <input
               value={term}
               onChange={(e) => setTerm(e.target.value)}
-              placeholder="সার্ভিস খুঁজুন..."
+              placeholder={t("search")}
               aria-label="Search services"
-              className="w-36 bg-transparent text-sm outline-none placeholder:text-muted-foreground focus:w-52"
+              className="w-32 bg-transparent text-sm outline-none placeholder:text-muted-foreground xl:focus:w-44"
             />
           </div>
         </form>
+        <SiteControls />
+        </div>
 
-        <button
-          type="button"
-          aria-label="Search"
-          onClick={() => setOpenSearch((v) => !v)}
-          className="ml-auto rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-foreground lg:hidden"
-        >
-          <Search className="size-5" />
-        </button>
+        <div className="flex items-center justify-end gap-0 lg:hidden">
+          <SiteControls />
+          <Button type="button" variant="ghost" size="icon" aria-label={t("search")} onClick={() => setOpenSearch((v) => !v)} className="rounded-full text-muted-foreground">
+            <Search className="size-5" />
+          </Button>
+        </div>
       </div>
 
       {openSearch && (
@@ -103,7 +109,7 @@ export function SiteHeader() {
           <input
             value={term}
             onChange={(e) => setTerm(e.target.value)}
-            placeholder="সার্ভিস খুঁজুন..."
+            placeholder={t("search")}
             aria-label="Search services"
             className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none placeholder:text-muted-foreground"
           />
@@ -111,7 +117,7 @@ export function SiteHeader() {
       )}
 
       {openMenu && (
-        <div className="border-t border-border px-4 py-3 lg:hidden">
+        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border px-4 py-3 lg:hidden">
           {tree.map((cat) => (
             <div key={cat.id} className="py-1">
               <Link

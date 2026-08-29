@@ -25,7 +25,7 @@ export function AnnouncementBar() {
   );
 
   return (
-    <div className="overflow-hidden bg-primary py-2">
+    <div className="overflow-hidden bg-primary py-1.5 sm:py-2">
       {data.announcement_link ? (
         <a href={data.announcement_link} className="block">
           {bar}
