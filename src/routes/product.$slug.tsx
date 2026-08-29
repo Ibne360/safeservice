@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import {
   categoriesQuery,
   contactHref,
-  formatPrice,
   productImages,
   productsQuery,
   settingsQuery,

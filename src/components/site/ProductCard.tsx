@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-import { formatPrice, productImages, type Product } from "@/lib/site-data";
+import { productImages, type Product } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -38,13 +38,8 @@ export function ProductCard({ product }: { product: Product }) {
         {product.short_description && (
           <p className="line-clamp-2 text-sm text-muted-foreground">{product.short_description}</p>
         )}
-        <div className="mt-auto flex items-end justify-between pt-3">
-          <div>
-            <span className="font-display text-lg font-semibold text-primary">{formatPrice(product, language, t("priceContact"))}</span>
-            {product.old_price != null && (
-              <span className="ml-2 text-xs text-muted-foreground line-through">৳{Number(product.old_price)}</span>
-            )}
-          </div>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+          <span className="text-sm font-medium text-primary">{t("priceContact")}</span>
           <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground group-hover:border-primary/50 group-hover:text-primary">
             {t("details")}
           </span>
