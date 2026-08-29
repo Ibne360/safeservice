@@ -1,0 +1,37 @@
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
+
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { pagesQuery } from "@/lib/site-data";
+
+export const Route = createFileRoute("/page/$slug")({
+  head: ({ params }) => {
+    const name = params.slug.replace(/-/g, " ");
+    return {
+      meta: [
+        { title: `${name} — Safe Service` },
+        { name: "description", content: `Safe Service এর ${name} সম্পর্কিত তথ্য ও নীতিমালা।` },
+        { property: "og:title", content: `${name} — Safe Service` },
+        { property: "og:description", content: `Safe Service এর ${name} পেজ।` },
+      ],
+    };
+  },
+  component: StaticPage,
+});
+
+function StaticPage() {
+  const { slug } = Route.useParams();
+  const { data: pages, isLoading } = useQuery(pagesQuery);
+  const page = (pages ?? []).find((p) => p.slug === slug);
+
+  return (
+    <SiteLayout>
+      <article className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6">
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">{page?.title ?? slug.replace(/-/g, " ")}</h1>
+        <div className="mt-6 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+          {page?.content ?? (isLoading ? "লোড হচ্ছে..." : "এই পেজের কনটেন্ট এখনো যোগ করা হয়নি।")}
+        </div>
+      </article>
+    </SiteLayout>
+  );
+}
