@@ -5,7 +5,7 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { categoriesQuery, productsQuery } from "@/lib/site-data";
 
-type ServicesSearch = { q?: string; category?: string };
+type ServicesSearch = { q?: string | undefined; category?: string | undefined };
 
 export const Route = createFileRoute("/services")({
   validateSearch: (search: Record<string, unknown>): ServicesSearch => ({
@@ -52,7 +52,7 @@ function ServicesPage() {
 
         <div className="mt-6 flex flex-wrap gap-2">
           <button
-            onClick={() => navigate({ search: { q, category: undefined } })}
+            onClick={() => navigate({ search: { q, category: undefined } as never })}
             className={`rounded-full border px-4 py-1.5 text-sm ${!category ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:text-foreground"}`}
           >
             সব
@@ -62,7 +62,7 @@ function ServicesPage() {
             .map((c) => (
               <button
                 key={c.id}
-                onClick={() => navigate({ search: { q, category: c.slug } })}
+                onClick={() => navigate({ search: { q, category: c.slug } as never })}
                 className={`rounded-full border px-4 py-1.5 text-sm ${category === c.slug ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:text-foreground"}`}
               >
                 {c.name}

@@ -230,7 +230,7 @@ function SectionHeading({
       </div>
       <Link
         to={to}
-        params={params}
+        params={params as never}
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary"
       >
         সব দেখুন <ArrowRight className="size-4" />

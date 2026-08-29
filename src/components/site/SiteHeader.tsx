@@ -18,7 +18,7 @@ export function SiteHeader() {
   function submit(e: React.FormEvent) {
     e.preventDefault();
     setOpenSearch(false);
-    navigate({ to: "/services", search: { q: term || undefined, category: undefined } });
+    navigate({ to: "/services", search: { q: term || undefined, category: undefined } as never });
   }
 
   return (
