@@ -1,4 +1,4 @@
-import { ImagePlus, Loader2 } from "lucide-react";
+import { ImagePlus, Loader2, Trash2 } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -170,6 +170,84 @@ export function PageHeading({ title, description }: { title: string; description
     <div>
       <h1 className="font-admin-display text-2xl font-bold text-admin-workspace-foreground">{title}</h1>
       {description && <p className="mt-1 text-sm text-admin-muted">{description}</p>}
+    </div>
+  );
+}
+
+export function AdminTabs({
+  tabs,
+  value,
+  onChange,
+}: {
+  tabs: { id: string; label: string; count?: number }[];
+  value: string;
+  onChange: (id: string) => void;
+}) {
+  return (
+    <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+      {tabs.map((tab) => {
+        const active = tab.id === value;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => onChange(tab.id)}
+            className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors ${
+              active
+                ? "border-admin-shell bg-admin-shell text-admin-shell-foreground"
+                : "border-admin-border bg-admin-panel text-admin-workspace-foreground hover:bg-admin-workspace"
+            }`}
+          >
+            {tab.label}
+            {typeof tab.count === "number" && (
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                  active ? "bg-admin-shell-foreground/15" : "bg-admin-workspace text-admin-muted"
+                }`}
+              >
+                {tab.count}
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function ListRow({
+  title,
+  meta,
+  active,
+  onSelect,
+  onDelete,
+}: {
+  title: string;
+  meta?: string;
+  active: boolean;
+  onSelect: () => void;
+  onDelete?: () => void;
+}) {
+  return (
+    <div
+      className={`flex items-center gap-2 border-b border-admin-border px-3 py-2 last:border-b-0 ${
+        active ? "bg-admin-workspace" : ""
+      }`}
+    >
+      <button type="button" onClick={onSelect} className="min-w-0 flex-1 text-left">
+        <span className="block truncate text-sm font-semibold text-admin-workspace-foreground">{title}</span>
+        {meta && <span className="mt-0.5 block truncate text-[11px] text-admin-muted">{meta}</span>}
+      </button>
+      {onDelete && (
+        <button
+          type="button"
+          onClick={onDelete}
+          aria-label="Delete"
+          className="shrink-0 rounded-md p-1.5 text-admin-muted transition-colors hover:bg-admin-workspace hover:text-admin-workspace-foreground"
+        >
+          <Trash2 className="size-4" />
+        </button>
+      )}
     </div>
   );
 }
