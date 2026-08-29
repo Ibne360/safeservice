@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { pagesQuery } from "@/lib/site-data";
+import { useSitePreferences } from "@/lib/site-preferences";
 
 export const Route = createFileRoute("/page/$slug")({
   head: ({ params }) => {
@@ -13,6 +14,8 @@ export const Route = createFileRoute("/page/$slug")({
         { name: "description", content: `Safe Service এর ${name} সম্পর্কিত তথ্য ও নীতিমালা।` },
         { property: "og:title", content: `${name} — Safe Service` },
         { property: "og:description", content: `Safe Service এর ${name} পেজ।` },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },
@@ -23,13 +26,14 @@ function StaticPage() {
   const { slug } = Route.useParams();
   const { data: pages, isLoading } = useQuery(pagesQuery);
   const page = (pages ?? []).find((p) => p.slug === slug);
+  const { t } = useSitePreferences();
 
   return (
     <SiteLayout>
-      <article className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6">
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">{page?.title ?? slug.replace(/-/g, " ")}</h1>
+      <article className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+        <h1 className="break-words font-display text-3xl font-bold sm:text-4xl">{page?.title ?? slug.replace(/-/g, " ")}</h1>
         <div className="mt-6 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-          {page?.content ?? (isLoading ? "লোড হচ্ছে..." : "এই পেজের কনটেন্ট এখনো যোগ করা হয়নি।")}
+          {page?.content ?? (isLoading ? t("loading") : t("pageEmpty"))}
         </div>
       </article>
     </SiteLayout>

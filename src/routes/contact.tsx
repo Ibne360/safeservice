@@ -4,6 +4,7 @@ import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { contactHref, settingsQuery } from "@/lib/site-data";
+import { useSitePreferences } from "@/lib/site-preferences";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -15,6 +16,8 @@ export const Route = createFileRoute("/contact")({
       },
       { property: "og:title", content: "Contact — Safe Service" },
       { property: "og:description", content: "অর্ডার ও সাপোর্টের জন্য সরাসরি যোগাযোগ করুন।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ContactPage,
@@ -22,6 +25,7 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const { data: settings } = useQuery(settingsQuery);
+  const { t } = useSitePreferences();
 
   const channels = [
     settings?.contact_whatsapp && {
@@ -52,11 +56,10 @@ function ContactPage() {
 
   return (
     <SiteLayout>
-      <div className="mx-auto w-full max-w-4xl px-4 py-14 sm:px-6">
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">যোগাযোগ করুন</h1>
+      <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("contactTitle")}</h1>
         <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-          আমাদের এখানে কোনো কার্ট বা অনলাইন চেকআউট নেই। পছন্দের সার্ভিসটি জানিয়ে সরাসরি মেসেজ করুন — আমরা অর্ডার
-          কনফার্ম করে দ্রুত ডেলিভারি দেব।
+          {t("contactIntro")}
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -66,14 +69,14 @@ function ContactPage() {
               href={c.href}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50"
+              className="flex min-w-0 items-center gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50"
             >
               <span className="grid size-11 place-items-center rounded-xl bg-secondary">
                 <c.icon className="size-5 text-primary" />
               </span>
-              <span>
+              <span className="min-w-0">
                 <span className="block text-sm font-semibold">{c.label}</span>
-                <span className="block text-sm text-muted-foreground">{c.value}</span>
+                <span className="block break-all text-sm text-muted-foreground">{c.value}</span>
               </span>
             </a>
           ))}

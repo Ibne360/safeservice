@@ -4,6 +4,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ProductCard } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { categoriesQuery, productsQuery } from "@/lib/site-data";
+import { useSitePreferences } from "@/lib/site-preferences";
+import { Button } from "@/components/ui/button";
 
 type ServicesSearch = { q?: string | undefined; category?: string | undefined };
 
@@ -22,6 +24,8 @@ export const Route = createFileRoute("/services")({
       },
       { property: "og:title", content: "All Services — Safe Service" },
       { property: "og:description", content: "সব ডিজিটাল সার্ভিস এক পেজে। পছন্দ করে সরাসরি যোগাযোগ করুন।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ServicesPage,
@@ -32,6 +36,7 @@ function ServicesPage() {
   const navigate = Route.useNavigate();
   const { data: products } = useQuery(productsQuery);
   const { data: categories } = useQuery(categoriesQuery);
+  const { t } = useSitePreferences();
 
   const term = (q ?? "").toLowerCase();
   const items = (products ?? []).filter((p) => {
@@ -46,34 +51,34 @@ function ServicesPage() {
 
   return (
     <SiteLayout>
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">{q ? `"${q}" এর ফলাফল` : "সব সার্ভিস"}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">{items.length} টি সার্ভিস পাওয়া গেছে</p>
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+        <h1 className="break-words font-display text-3xl font-bold sm:text-4xl">{q ? `“${q}”` : t("allServices")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{items.length} {t("results")}</p>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          <button
+          <Button variant="outline" size="sm"
             onClick={() => navigate({ search: { q, category: undefined } as never })}
-            className={`rounded-full border px-4 py-1.5 text-sm ${!category ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:text-foreground"}`}
+            className={`rounded-full ${!category ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}
           >
-            সব
-          </button>
+            {t("all")}
+          </Button>
           {(categories ?? [])
             .filter((c) => !c.parent_id)
             .map((c) => (
-              <button
+              <Button variant="outline" size="sm"
                 key={c.id}
                 onClick={() => navigate({ search: { q, category: c.slug } as never })}
-                className={`rounded-full border px-4 py-1.5 text-sm ${category === c.slug ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:text-foreground"}`}
+                className={`rounded-full ${category === c.slug ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}
               >
                 {c.name}
-              </button>
+              </Button>
             ))}
         </div>
 
         {items.length === 0 ? (
-          <p className="mt-16 text-center text-muted-foreground">কোনো সার্ভিস পাওয়া যায়নি।</p>
+          <p className="mt-16 text-center text-muted-foreground">{t("noServices")}</p>
         ) : (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {items.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
