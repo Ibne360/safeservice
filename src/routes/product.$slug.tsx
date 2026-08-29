@@ -39,7 +39,7 @@ function ProductPage() {
   const { data: settings } = useQuery(settingsQuery);
   const [tab, setTab] = useState<"description" | "additional">("description");
   const [active, setActive] = useState(0);
-  const { language, t } = useSitePreferences();
+  const { t } = useSitePreferences();
 
   const product = (products ?? []).find((p) => p.slug === slug);
   const category = (categories ?? []).find((c) => c.id === product?.category_id);
