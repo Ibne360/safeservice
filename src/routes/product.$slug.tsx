@@ -14,6 +14,8 @@ import {
   settingsQuery,
 } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
+import { useTrackView } from "@/lib/recent-views";
+
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
