@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 
-import { categoriesQuery, pagesQuery, settingsQuery } from "@/lib/site-data";
+import { categoriesQuery, contactHref, pagesQuery, settingsQuery } from "@/lib/site-data";
 import { useAutoTranslate } from "@/lib/auto-translate";
 import { useSitePreferences } from "@/lib/site-preferences";
 
