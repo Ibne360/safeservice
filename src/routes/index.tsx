@@ -9,7 +9,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { bannersQuery, categoriesQuery, productsQuery, type Product } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
-import { uiText } from "@/lib/ui-text";
+import { uiText, type UiKey } from "@/lib/ui-text";
 
 export const Route = createFileRoute("/")({
   head: () => ({
