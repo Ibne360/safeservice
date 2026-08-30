@@ -56,8 +56,9 @@ export function SiteHeader() {
               <Link
                 to="/category/$slug"
                 params={{ slug: cat.slug }}
-                className="inline-block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                activeProps={{ className: "text-foreground" }}
+                className="inline-block rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                activeProps={{ className: "bg-primary/10 text-primary" }}
+
               >
                 {cat.name}
               </Link>
