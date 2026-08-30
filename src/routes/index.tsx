@@ -38,7 +38,6 @@ function HeroBanner() {
   const { data: banners } = useQuery(bannersQuery);
   const list = banners ?? [];
   const [index, setIndex] = useState(0);
-  const { t } = useSitePreferences();
 
   useEffect(() => {
     if (list.length < 2) return;
