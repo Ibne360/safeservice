@@ -1,23 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import {
-  BadgeCheck,
-  Boxes,
-  ChevronRight,
-  CircleDollarSign,
-  Crown,
-  Grid2x2,
-  Headphones,
-  Landmark,
-  Mail,
-  Megaphone,
-  MessageCircle,
-  Sparkles,
-  Star,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import { useState } from "react";
+import { Grid2x2, Headphones, MessageCircle } from "lucide-react";
+
+import { iconForCategory } from "@/lib/category-icons";
 
 import {
   categoriesQuery,
@@ -31,23 +16,6 @@ import { useRecentViews } from "@/lib/recent-views";
 import { useSitePreferences } from "@/lib/site-preferences";
 import { uiText } from "@/lib/ui-text";
 
-const categoryIcons: Array<{ terms: string[]; icon: LucideIcon }> = [
-  { terms: ["subscription", "সাবস্ক্রিপশন"], icon: Crown },
-  { terms: ["service", "সার্ভিস", "design", "ডিজাইন"], icon: Sparkles },
-  { terms: ["email", "ইমেইল", "mail"], icon: Mail },
-  { terms: ["social", "সোশ্যাল"], icon: Users },
-  { terms: ["ads", "advert", "বিজ্ঞাপন"], icon: Megaphone },
-  { terms: ["review", "রিভিউ"], icon: Star },
-  { terms: ["bank", "ব্যাংক"], icon: Landmark },
-  { terms: ["account", "অ্যাকাউন্ট"], icon: BadgeCheck },
-  { terms: ["payment", "পেমেন্ট"], icon: CircleDollarSign },
-];
-
-function iconForCategory(category: Category): LucideIcon {
-  const searchable = `${category.name} ${category.slug}`.toLocaleLowerCase();
-  return categoryIcons.find(({ terms }) => terms.some((term) => searchable.includes(term)))?.icon ?? Boxes;
-}
-
 export function CatalogueSidebar({
   selected,
   onSelect,
@@ -59,7 +27,6 @@ export function CatalogueSidebar({
   const { data: products } = useQuery(productsQuery);
   const { data: settings } = useQuery(settingsQuery);
   const { language } = useSitePreferences();
-  const [open, setOpen] = useState<Record<string, boolean>>({});
   const recentSlugs = useRecentViews();
 
   const list = categories ?? [];
@@ -92,70 +59,26 @@ export function CatalogueSidebar({
         >
           <Grid2x2 className="size-4 shrink-0" />
           <span className="min-w-0 flex-1 truncate text-start">{tx("allProducts")}</span>
-          <span className="shrink-0 text-xs text-muted-foreground">{all.length}</span>
+          <span className="w-6 shrink-0 text-end text-xs tabular-nums text-muted-foreground">{all.length}</span>
         </button>
 
         <div className="mt-0.5 space-y-px">
           {tree.map((cat) => {
-            const isOpen = open[cat.id] ?? false;
             const active = selected === cat.id;
             const CategoryIcon = iconForCategory(cat);
             return (
-              <div key={cat.id}>
-                <div
-                   className={`flex items-center gap-1 rounded-lg pr-1 transition-colors ${
-                    active ? "bg-primary/10" : "hover:bg-secondary"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => onSelect(cat.id)}
-                     className={`flex min-w-0 flex-1 items-center gap-2 truncate px-2.5 py-1.5 text-start text-sm ${
-                      active ? "font-medium text-primary" : "text-foreground"
-                    }`}
-                  >
-                    <CategoryIcon className="size-4 shrink-0" />
-                    <span className="truncate">{cat.name}</span>
-                  </button>
-                  <span className="shrink-0 text-xs text-muted-foreground">{countFor(cat)}</span>
-                  {cat.children.length > 0 && (
-                    <button
-                      type="button"
-                      aria-label={cat.name}
-                      aria-expanded={isOpen}
-                      onClick={() => setOpen((s) => ({ ...s, [cat.id]: !isOpen }))}
-                      className="grid size-7 shrink-0 place-items-center rounded-lg text-muted-foreground hover:text-foreground"
-                    >
-                      <ChevronRight className={`size-4 transition-transform ${isOpen ? "rotate-90" : ""}`} />
-                    </button>
-                  )}
-                </div>
-
-                {isOpen && cat.children.length > 0 && (
-                  <div className="ml-4 border-s border-border ps-2">
-                    {cat.children.map((child) => {
-                      const childActive = selected === child.id;
-                      const ChildIcon = iconForCategory(child);
-                      return (
-                        <button
-                          key={child.id}
-                          type="button"
-                          onClick={() => onSelect(child.id)}
-                          className={`flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-sm transition-colors ${
-                            childActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
-                          }`}
-                        >
-                          <ChildIcon className="size-3.5 shrink-0" />
-                          <span className="min-w-0 flex-1 truncate text-start">{child.name}</span>
-                          <span className="shrink-0 text-xs text-muted-foreground">
-                            {all.filter((p) => p.category_id === child.id).length}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => onSelect(cat.id)}
+                className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-colors ${
+                  active ? "bg-primary/10 font-medium text-primary" : "text-foreground hover:bg-secondary"
+                }`}
+              >
+                <CategoryIcon className="size-4 shrink-0" />
+                <span className="min-w-0 flex-1 truncate text-start">{cat.name}</span>
+                <span className="w-6 shrink-0 text-end text-xs tabular-nums text-muted-foreground">{countFor(cat)}</span>
+              </button>
             );
           })}
         </div>
