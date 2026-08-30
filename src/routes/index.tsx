@@ -58,7 +58,7 @@ function HeroBanner() {
         </picture>
       )}
       <div className={`absolute inset-0 -z-10 ${banner?.image_url ? "bg-hero-overlay" : "bg-hero-fallback"}`} />
-      <div className="flex min-h-44 flex-col justify-center px-5 py-6 sm:min-h-48 sm:px-8 sm:py-8">
+      <div className="flex min-h-32 flex-col justify-center px-4 py-5 sm:min-h-44 sm:px-8 sm:px-8 sm:py-8">
         <span className="inline-flex w-fit items-center gap-2 rounded-full border border-hero-border bg-hero-surface px-3 py-1.5 text-xs text-hero-foreground backdrop-blur-sm">
           <ShieldCheck className="size-3.5 text-primary" /> {t("trusted")}
         </span>
