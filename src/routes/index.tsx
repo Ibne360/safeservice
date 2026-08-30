@@ -47,14 +47,14 @@ function HeroBanner() {
   const banner = list[index % Math.max(list.length, 1)];
 
   return (
-    <section className="relative isolate overflow-hidden rounded-2xl border border-border">
+    <section className="relative isolate aspect-[3/1] overflow-hidden rounded-xl border border-border sm:aspect-[4.5/1] lg:aspect-[5/1]">
       {banner?.image_url ? (
         <picture>
           {banner.mobile_image_url && <source media="(max-width: 639px)" srcSet={banner.mobile_image_url} />}
-          <img src={banner.image_url} alt={banner.title ?? "Safe Service banner"} className="block h-auto w-full" />
+          <img src={banner.image_url} alt={banner.title ?? "Safe Service banner"} className="block h-full w-full object-cover" />
         </picture>
       ) : (
-        <div className="bg-hero-fallback h-20 w-full sm:h-28" />
+        <div className="bg-hero-fallback h-full w-full" />
       )}
       {list.length > 1 && (
         <div className="absolute bottom-2 right-3 flex gap-1.5">
