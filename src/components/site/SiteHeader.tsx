@@ -26,13 +26,13 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
-      <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center lg:grid-cols-[auto_minmax(0,1fr)_auto] gap-2 rounded-2xl border border-border bg-background/85 px-3 shadow-lg backdrop-blur-md sm:gap-3 sm:px-4">
+    <header className="sticky top-0 z-40 px-2 pt-1.5 sm:px-4 sm:pt-2">
+      <div className="mx-auto grid h-12 w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-xl border border-border bg-background/85 px-2.5 shadow-lg backdrop-blur-md sm:h-14 sm:gap-3 sm:px-3 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
 
 
         <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           {settings?.logo_url ? (
-            <img src={settings.logo_url} alt={settings.site_name ?? "Safe Service"} className="h-9 w-auto max-w-28 object-contain sm:max-w-40" />
+            <img src={settings.logo_url} alt={settings.site_name ?? "Safe Service"} className="h-7 w-auto max-w-24 object-contain sm:h-8 sm:max-w-36" />
           ) : (
             <BrandMark />
           )}

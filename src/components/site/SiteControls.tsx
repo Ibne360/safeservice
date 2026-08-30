@@ -19,24 +19,26 @@ function FlagImg({ iso, label, className }: { iso: string; label?: string; class
 
 export function SiteControls() {
   const { language, setLanguage, theme, setTheme, t } = useSitePreferences();
-  const current = LANGUAGES.find((item) => item.code === language) ?? LANGUAGES[0];
+  const current = LANGUAGES.find((item) => item.code === language);
+
+  if (!current) return null;
 
   return (
-    <div className="flex shrink-0 items-center gap-1">
+    <div className="flex shrink-0 items-center gap-0.5">
       <Button
         type="button"
         variant="ghost"
         size="icon"
-        className="rounded-full text-muted-foreground"
+        className="size-8 rounded-full text-muted-foreground sm:size-9"
         onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
         aria-label={theme === "dark" ? t("lightMode") : t("darkMode")}
         title={theme === "dark" ? t("lightMode") : t("darkMode")}
       >
         {theme === "dark" ? <Sun /> : <Moon />}
       </Button>
-      <DropdownMenu>
+      <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="sm" className="rounded-full px-2 text-muted-foreground" aria-label={t("language")}>
+          <Button variant="ghost" size="sm" className="h-8 rounded-full px-1.5 text-muted-foreground sm:h-9 sm:px-2" aria-label={t("language")}>
             <FlagImg iso={current.iso} label={current.label} />
             <Languages className="hidden sm:block" />
           </Button>
