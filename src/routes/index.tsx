@@ -1,15 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Clock, Headphones, Search, ShieldCheck, SlidersHorizontal, Zap } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { CatalogueSidebar } from "@/components/site/CatalogueSidebar";
 import { ProductCard } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { Button } from "@/components/ui/button";
 import { bannersQuery, categoriesQuery, productsQuery, type Product } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
-import { uiText, type UiKey } from "@/lib/ui-text";
+import { uiText } from "@/lib/ui-text";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -100,31 +99,6 @@ function HeroBanner() {
   );
 }
 
-function TrustStrip() {
-  const { t } = useSitePreferences();
-  const items = [
-    { icon: Clock, title: t("fast"), text: t("fastText") },
-    { icon: BadgeCheck, title: t("warranty"), text: t("warrantyText") },
-    { icon: Headphones, title: t("support"), text: t("supportText") },
-    { icon: ShieldCheck, title: t("payment"), text: t("paymentText") },
-  ];
-  return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {items.map((it) => (
-        <div key={it.title} className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4">
-          <it.icon className="mt-0.5 size-5 shrink-0 text-primary" />
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold">{it.title}</p>
-            <p className="text-xs text-muted-foreground">{it.text}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-type Sort = "featured" | "newest" | "az";
-
 function HomePage() {
   const { data: categories } = useQuery(categoriesQuery);
   const { data: products } = useQuery(productsQuery);
@@ -132,37 +106,20 @@ function HomePage() {
   const tx = (k: UiKey) => uiText(language, k);
 
   const [selected, setSelected] = useState<string | null>(null);
-  const [term, setTerm] = useState("");
-  const [instantOnly, setInstantOnly] = useState(false);
-  const [sort, setSort] = useState<Sort>("featured");
-  const [showFilters, setShowFilters] = useState(false);
   const [limit, setLimit] = useState(16);
 
   const all = useMemo(() => products ?? [], [products]);
   const list = categories ?? [];
 
   const items = useMemo(() => {
-    const q = term.trim().toLowerCase();
     const childIds = list.filter((c) => c.parent_id === selected).map((c) => c.id);
     const allowed = selected ? [selected, ...childIds] : null;
-    const filtered = all.filter((p: Product) => {
-      if (allowed && !(p.category_id && allowed.includes(p.category_id))) return false;
-      if (instantOnly && !INSTANT.test(p.delivery_time ?? "")) return false;
-      if (!q) return true;
-      return (
-        p.title.toLowerCase().includes(q) ||
-        (p.short_description ?? "").toLowerCase().includes(q) ||
-        (p.description ?? "").toLowerCase().includes(q)
-      );
-    });
-    const sorted = [...filtered];
-    if (sort === "az") sorted.sort((a, b) => a.title.localeCompare(b.title));
-    else if (sort === "newest") sorted.sort((a, b) => b.created_at.localeCompare(a.created_at));
-    else sorted.sort((a, b) => Number(b.is_featured) - Number(a.is_featured) || a.sort_order - b.sort_order);
-    return sorted;
-  }, [all, list, selected, term, instantOnly, sort]);
+    return all
+      .filter((p: Product) => !allowed || Boolean(p.category_id && allowed.includes(p.category_id)))
+      .sort((a, b) => Number(b.is_featured) - Number(a.is_featured) || a.sort_order - b.sort_order);
+  }, [all, list, selected]);
 
-  useEffect(() => setLimit(16), [selected, term, instantOnly, sort]);
+  useEffect(() => setLimit(16), [selected]);
 
   const topLevel = list.filter((c) => !c.parent_id);
 
@@ -174,72 +131,6 @@ function HomePage() {
 
           <div className="min-w-0 space-y-5">
             <HeroBanner />
-
-            <div className="flex flex-wrap items-center gap-2">
-              <label className="flex min-w-0 flex-1 basis-64 items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 focus-within:border-primary/60">
-                <Search className="size-4 shrink-0 text-muted-foreground" />
-                <input
-                  value={term}
-                  onChange={(e) => setTerm(e.target.value)}
-                  placeholder={tx("searchPlaceholder")}
-                  aria-label={tx("searchPlaceholder")}
-                  className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-                />
-              </label>
-
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setInstantOnly((v) => !v)}
-                className={`shrink-0 rounded-full ${instantOnly ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}
-              >
-                <Zap className="size-4" /> {tx("instant")}
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setShowFilters((v) => !v)}
-                className={`shrink-0 rounded-full ${showFilters ? "border-primary text-primary" : "text-muted-foreground"}`}
-              >
-                <SlidersHorizontal className="size-4" /> {tx("filters")}
-              </Button>
-            </div>
-
-            {showFilters && (
-              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card p-3">
-                {([
-                  ["featured", "featuredSort"],
-                  ["newest", "newest"],
-                  ["az", "az"],
-                ] as [Sort, UiKey][]).map(([value, key]) => (
-                  <Button
-                    key={value}
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setSort(value)}
-                    className={`rounded-full ${sort === value ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}
-                  >
-                    {tx(key)}
-                  </Button>
-                ))}
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setSort("featured");
-                    setInstantOnly(false);
-                    setTerm("");
-                    setSelected(null);
-                  }}
-                  className="ms-auto rounded-full text-muted-foreground"
-                >
-                  {tx("clear")}
-                </Button>
-              </div>
-            )}
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <span>
@@ -253,50 +144,24 @@ function HomePage() {
               </span>
             </div>
 
-            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setSelected(null)}
-                className={`shrink-0 rounded-full ${selected === null ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}
-              >
-                {t("all")}
-              </Button>
-              {topLevel.map((c) => (
-                <Button
-                  key={c.id}
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setSelected(c.id)}
-                  className={`shrink-0 rounded-full ${selected === c.id ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}
-                >
-                  {c.name}
-                </Button>
-              ))}
-            </div>
-
             {items.length === 0 ? (
               <p className="py-20 text-center text-sm text-muted-foreground">{t("noServices")}</p>
             ) : (
               <>
-                <div className="grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-3 min-[520px]:grid-cols-2 lg:grid-cols-3 min-[1120px]:grid-cols-4">
                   {items.slice(0, limit).map((p) => (
                     <ProductCard key={p.id} product={p} />
                   ))}
                 </div>
                 {items.length > limit && (
                   <div className="flex justify-center">
-                    <Button type="button" variant="outline" className="rounded-full" onClick={() => setLimit((l) => l + 16)}>
+                    <button type="button" className="rounded-full border border-border px-5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary" onClick={() => setLimit((l) => l + 16)}>
                       {t("viewAll")}
-                    </Button>
+                    </button>
                   </div>
                 )}
               </>
             )}
-
-            <TrustStrip />
           </div>
         </div>
       </div>
