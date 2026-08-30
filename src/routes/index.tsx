@@ -1,13 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Clock, Headphones, ShieldCheck } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowRight, BadgeCheck, Clock, Headphones, Search, ShieldCheck, SlidersHorizontal, Zap } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 
+import { CatalogueSidebar } from "@/components/site/CatalogueSidebar";
 import { ProductCard } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
-import { bannersQuery, categoriesQuery, categoryTree, productsQuery, settingsQuery } from "@/lib/site-data";
+import { bannersQuery, categoriesQuery, productsQuery, type Product } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
+import { uiText, type UiKey } from "@/lib/ui-text";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,7 +32,9 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-function Hero() {
+const INSTANT = /minute|মিনিট|instant|ইনস্ট্যান্ট|তাৎক্ষণিক/i;
+
+function HeroBanner() {
   const { data: banners } = useQuery(bannersQuery);
   const list = banners ?? [];
   const [index, setIndex] = useState(0);
@@ -38,14 +42,14 @@ function Hero() {
 
   useEffect(() => {
     if (list.length < 2) return;
-    const t = setInterval(() => setIndex((i) => (i + 1) % list.length), 6000);
-    return () => clearInterval(t);
+    const id = setInterval(() => setIndex((i) => (i + 1) % list.length), 6000);
+    return () => clearInterval(id);
   }, [list.length]);
 
   const banner = list[index % Math.max(list.length, 1)];
 
   return (
-    <section className="relative isolate min-h-[33rem] overflow-hidden border-b border-border sm:min-h-[36rem] lg:min-h-[39rem]">
+    <section className="relative isolate overflow-hidden rounded-3xl border border-border">
       {banner?.image_url && (
         <picture className="absolute inset-0 -z-20">
           {banner.mobile_image_url && <source media="(max-width: 639px)" srcSet={banner.mobile_image_url} />}
@@ -53,52 +57,39 @@ function Hero() {
         </picture>
       )}
       <div className={`absolute inset-0 -z-10 ${banner?.image_url ? "bg-hero-overlay" : "bg-hero-fallback"}`} />
-      <div className="mx-auto flex min-h-[33rem] w-full max-w-7xl items-center px-4 py-14 sm:min-h-[36rem] sm:px-6 sm:py-20 lg:min-h-[39rem]">
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-hero-border bg-hero-surface px-3 py-1.5 text-xs text-hero-foreground backdrop-blur-sm">
-            <ShieldCheck className="size-3.5 text-primary" /> {t("trusted")}
-          </span>
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.08] text-hero-strong sm:text-5xl lg:text-6xl">
-            {banner?.title ?? t("heroTitle")}
-          </h1>
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-hero-foreground sm:text-base lg:text-lg">
-            {banner?.subtitle ?? t("heroSubtitle")}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {banner?.primary_button_label && banner.primary_button_url && (
-              <a
-                href={banner.primary_button_url}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
-              >
-                {banner.primary_button_label} <ArrowRight className="size-4" />
-              </a>
-            )}
-            {banner?.secondary_button_label && banner.secondary_button_url && (
-              <a
-                href={banner.secondary_button_url}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hero-border bg-hero-surface px-6 py-3 text-sm font-semibold text-hero-strong backdrop-blur-sm transition-colors hover:border-primary/60 hover:text-primary"
-              >
-                {banner.secondary_button_label}
-              </a>
-            )}
-            {!banner && (
-              <Link
-                to="/services"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
-              >
-                {t("services")} <ArrowRight className="size-4 rtl:rotate-180" />
-              </Link>
-            )}
-          </div>
-
+      <div className="flex min-h-56 flex-col justify-center px-5 py-10 sm:min-h-64 sm:px-10 sm:py-14">
+        <span className="inline-flex w-fit items-center gap-2 rounded-full border border-hero-border bg-hero-surface px-3 py-1.5 text-xs text-hero-foreground backdrop-blur-sm">
+          <ShieldCheck className="size-3.5 text-primary" /> {t("trusted")}
+        </span>
+        <h1 className="mt-4 max-w-2xl font-display text-2xl font-bold leading-tight text-hero-strong sm:text-4xl">
+          {banner?.title ?? t("heroTitle")}
+        </h1>
+        <p className="mt-3 max-w-xl text-sm text-hero-foreground sm:text-base">{banner?.subtitle ?? t("heroSubtitle")}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          {banner?.primary_button_label && banner.primary_button_url ? (
+            <a
+              href={banner.primary_button_url}
+              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
+            >
+              {banner.primary_button_label} <ArrowRight className="size-4 rtl:rotate-180" />
+            </a>
+          ) : (
+            <Link
+              to="/services"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
+            >
+              {t("services")} <ArrowRight className="size-4 rtl:rotate-180" />
+            </Link>
+          )}
           {list.length > 1 && (
-            <div className="mt-8 flex gap-1.5">
+            <div className="flex gap-1.5">
               {list.map((b, i) => (
-                <Button type="button" variant="ghost"
+                <button
                   key={b.id}
+                  type="button"
                   aria-label={`Banner ${i + 1}`}
                   onClick={() => setIndex(i)}
-                  className={`h-2 min-h-0 rounded-full p-0 transition-all ${i === index ? "w-8 bg-primary hover:bg-primary" : "w-3 bg-hero-foreground/40 hover:bg-hero-foreground/60"}`}
+                  className={`h-2 rounded-full transition-all ${i === index ? "w-8 bg-primary" : "w-3 bg-hero-foreground/40"}`}
                 />
               ))}
             </div>
@@ -118,113 +109,197 @@ function TrustStrip() {
     { icon: ShieldCheck, title: t("payment"), text: t("paymentText") },
   ];
   return (
-    <section className="border-b border-border bg-surface/30">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-5 px-4 py-7 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:py-8">
-        {items.map((it) => (
-          <div key={it.title} className="flex items-start gap-3">
-            <it.icon className="mt-0.5 size-5 shrink-0 text-primary" />
-            <div>
-              <p className="text-sm font-semibold">{it.title}</p>
-              <p className="text-xs text-muted-foreground">{it.text}</p>
-            </div>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((it) => (
+        <div key={it.title} className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4">
+          <it.icon className="mt-0.5 size-5 shrink-0 text-primary" />
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">{it.title}</p>
+            <p className="text-xs text-muted-foreground">{it.text}</p>
           </div>
-        ))}
-      </div>
-    </section>
+        </div>
+      ))}
+    </div>
   );
 }
+
+type Sort = "featured" | "newest" | "az";
 
 function HomePage() {
   const { data: categories } = useQuery(categoriesQuery);
   const { data: products } = useQuery(productsQuery);
-  const { data: settings } = useQuery(settingsQuery);
-  const tree = categoryTree(categories ?? []);
-  const all = products ?? [];
-  const { t } = useSitePreferences();
+  const { t, language } = useSitePreferences();
+  const tx = (k: UiKey) => uiText(language, k);
+
+  const [selected, setSelected] = useState<string | null>(null);
+  const [term, setTerm] = useState("");
+  const [instantOnly, setInstantOnly] = useState(false);
+  const [sort, setSort] = useState<Sort>("featured");
+  const [showFilters, setShowFilters] = useState(false);
+  const [limit, setLimit] = useState(16);
+
+  const all = useMemo(() => products ?? [], [products]);
+  const list = categories ?? [];
+
+  const items = useMemo(() => {
+    const q = term.trim().toLowerCase();
+    const childIds = list.filter((c) => c.parent_id === selected).map((c) => c.id);
+    const allowed = selected ? [selected, ...childIds] : null;
+    const filtered = all.filter((p: Product) => {
+      if (allowed && !(p.category_id && allowed.includes(p.category_id))) return false;
+      if (instantOnly && !INSTANT.test(p.delivery_time ?? "")) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        (p.short_description ?? "").toLowerCase().includes(q) ||
+        (p.description ?? "").toLowerCase().includes(q)
+      );
+    });
+    const sorted = [...filtered];
+    if (sort === "az") sorted.sort((a, b) => a.title.localeCompare(b.title));
+    else if (sort === "newest") sorted.sort((a, b) => b.created_at.localeCompare(a.created_at));
+    else sorted.sort((a, b) => Number(b.is_featured) - Number(a.is_featured) || a.sort_order - b.sort_order);
+    return sorted;
+  }, [all, list, selected, term, instantOnly, sort]);
+
+  useEffect(() => setLimit(16), [selected, term, instantOnly, sort]);
+
+  const topLevel = list.filter((c) => !c.parent_id);
 
   return (
     <SiteLayout>
-      <Hero />
-      <TrustStrip />
+      <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-4 sm:py-6">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[268px_minmax(0,1fr)]">
+          <CatalogueSidebar selected={selected} onSelect={setSelected} />
 
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-        {all.some((p) => p.is_featured) && (
-          <section className="py-12 sm:py-14">
-            <SectionHeading title={t("featured")} subtitle={t("featuredSub")} to="/services" />
-            <div className="mt-7 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-              {all
-                .filter((p) => p.is_featured)
-                .slice(0, 8)
-                .map((p) => (
-                  <ProductCard key={p.id} product={p} />
-                ))}
+          <div className="min-w-0 space-y-5">
+            <HeroBanner />
+
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="flex min-w-0 flex-1 basis-64 items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 focus-within:border-primary/60">
+                <Search className="size-4 shrink-0 text-muted-foreground" />
+                <input
+                  value={term}
+                  onChange={(e) => setTerm(e.target.value)}
+                  placeholder={tx("searchPlaceholder")}
+                  aria-label={tx("searchPlaceholder")}
+                  className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                />
+              </label>
+
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setInstantOnly((v) => !v)}
+                className={`shrink-0 rounded-full ${instantOnly ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}
+              >
+                <Zap className="size-4" /> {tx("instant")}
+              </Button>
+
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setShowFilters((v) => !v)}
+                className={`shrink-0 rounded-full ${showFilters ? "border-primary text-primary" : "text-muted-foreground"}`}
+              >
+                <SlidersHorizontal className="size-4" /> {tx("filters")}
+              </Button>
             </div>
-          </section>
-        )}
 
-        {tree.map((cat) => {
-          const ids = [cat.id, ...cat.children.map((c) => c.id)];
-          const items = all.filter((p) => p.category_id && ids.includes(p.category_id));
-          if (items.length === 0) return null;
-          return (
-            <section key={cat.id} className="border-t border-border py-12 sm:py-14">
-              <SectionHeading
-                title={cat.name}
-                subtitle={cat.description ?? `${items.length} টি সার্ভিস`}
-                to="/category/$slug"
-                params={{ slug: cat.slug }}
-              />
-              <div className="mt-7 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-                {items.slice(0, 8).map((p) => (
-                  <ProductCard key={p.id} product={p} />
+            {showFilters && (
+              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card p-3">
+                {([
+                  ["featured", "featuredSort"],
+                  ["newest", "newest"],
+                  ["az", "az"],
+                ] as [Sort, UiKey][]).map(([value, key]) => (
+                  <Button
+                    key={value}
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setSort(value)}
+                    className={`rounded-full ${sort === value ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}
+                  >
+                    {tx(key)}
+                  </Button>
                 ))}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setSort("featured");
+                    setInstantOnly(false);
+                    setTerm("");
+                    setSelected(null);
+                  }}
+                  className="ms-auto rounded-full text-muted-foreground"
+                >
+                  {tx("clear")}
+                </Button>
               </div>
-            </section>
-          );
-        })}
+            )}
 
-        <section className="my-12 rounded-xl border border-border bg-surface p-6 text-center sm:my-16 sm:p-12">
-          <h2 className="font-display text-2xl font-semibold sm:text-3xl">{t("notFoundCta")}</h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm text-muted-foreground">
-            {settings?.site_name ?? "Safe Service"} — {t("notFoundCtaText")}
-          </p>
-          <Link
-            to="/contact"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
-          >
-            {t("contact")} <ArrowRight className="size-4 rtl:rotate-180" />
-          </Link>
-        </section>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+              <span>
+                <strong className="text-foreground">{items.length}</strong> {tx("productsCount")}
+              </span>
+              <span>
+                <strong className="text-foreground">{topLevel.length}</strong> {tx("categoriesCount")}
+              </span>
+              <span>
+                <strong className="text-foreground">{all.filter((p) => p.is_featured).length}</strong> {tx("featuredCount")}
+              </span>
+            </div>
+
+            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setSelected(null)}
+                className={`shrink-0 rounded-full ${selected === null ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}
+              >
+                {t("all")}
+              </Button>
+              {topLevel.map((c) => (
+                <Button
+                  key={c.id}
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setSelected(c.id)}
+                  className={`shrink-0 rounded-full ${selected === c.id ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}
+                >
+                  {c.name}
+                </Button>
+              ))}
+            </div>
+
+            {items.length === 0 ? (
+              <p className="py-20 text-center text-sm text-muted-foreground">{t("noServices")}</p>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                  {items.slice(0, limit).map((p) => (
+                    <ProductCard key={p.id} product={p} />
+                  ))}
+                </div>
+                {items.length > limit && (
+                  <div className="flex justify-center">
+                    <Button type="button" variant="outline" className="rounded-full" onClick={() => setLimit((l) => l + 16)}>
+                      {t("viewAll")}
+                    </Button>
+                  </div>
+                )}
+              </>
+            )}
+
+            <TrustStrip />
+          </div>
+        </div>
       </div>
     </SiteLayout>
-  );
-}
-
-function SectionHeading({
-  title,
-  subtitle,
-  to,
-  params,
-}: {
-  title: string;
-  subtitle?: string;
-  to: string;
-  params?: Record<string, string>;
-}) {
-  const { t } = useSitePreferences();
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h2 className="font-display text-2xl font-semibold sm:text-3xl">{title}</h2>
-        {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
-      </div>
-      <Link
-        to={to}
-        params={params as never}
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary"
-      >
-        {t("viewAll")} <ArrowRight className="size-4 rtl:rotate-180" />
-      </Link>
-    </div>
   );
 }

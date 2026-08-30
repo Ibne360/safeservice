@@ -14,6 +14,8 @@ import {
   settingsQuery,
 } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
+import { useTrackView } from "@/lib/recent-views";
+
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
@@ -45,6 +47,8 @@ function ProductPage() {
   const category = (categories ?? []).find((c) => c.id === product?.category_id);
   const images = product ? productImages(product) : [];
   const related = (products ?? []).filter((p) => p.id !== product?.id && p.category_id === product?.category_id).slice(0, 4);
+  useTrackView(product?.slug);
+
 
   if (!product) {
     return (

@@ -27,8 +27,9 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:gap-3 sm:px-6">
+    <header className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
+      <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border border-border bg-background/85 px-3 shadow-lg backdrop-blur-md sm:gap-3 sm:px-4">
+
         <Button
           type="button"
           variant="ghost"
@@ -55,8 +56,9 @@ export function SiteHeader() {
               <Link
                 to="/category/$slug"
                 params={{ slug: cat.slug }}
-                className="inline-block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                activeProps={{ className: "text-foreground" }}
+                className="inline-block rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                activeProps={{ className: "bg-primary/10 text-primary" }}
+
               >
                 {cat.name}
               </Link>
@@ -103,19 +105,20 @@ export function SiteHeader() {
       </div>
 
       {openSearch && (
-        <form onSubmit={submit} className="border-t border-border px-4 py-3 lg:hidden">
+        <form onSubmit={submit} className="mx-auto mt-2 w-full max-w-7xl rounded-2xl border border-border bg-popover p-3 shadow-lg lg:hidden">
           <input
             value={term}
             onChange={(e) => setTerm(e.target.value)}
             placeholder={t("search")}
             aria-label="Search services"
-            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none placeholder:text-muted-foreground"
+            className="w-full rounded-full border border-border bg-surface px-4 py-2 text-sm outline-none placeholder:text-muted-foreground"
           />
         </form>
       )}
 
       {openMenu && (
-        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border px-4 py-3 lg:hidden">
+        <div className="mx-auto mt-2 max-h-[calc(100vh-7rem)] w-full max-w-7xl overflow-y-auto rounded-2xl border border-border bg-popover px-4 py-3 shadow-lg lg:hidden">
+
           {tree.map((cat) => (
             <div key={cat.id} className="py-1">
               <Link
