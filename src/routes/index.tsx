@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -12,6 +12,8 @@ import { useSitePreferences } from "@/lib/site-preferences";
 import { uiText, type UiKey } from "@/lib/ui-text";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { cat?: string } =>
+    typeof search["cat"] === "string" ? { cat: search["cat"] } : {},
   head: () => ({
     meta: [
       { title: "Safe Service — বিশ্বস্ত ডিজিটাল সার্ভিস ও সাবস্ক্রিপশন" },
@@ -55,7 +57,7 @@ function HeroBanner() {
         </picture>
       )}
       <div className={`absolute inset-0 -z-10 ${banner?.image_url ? "bg-hero-overlay" : "bg-hero-fallback"}`} />
-      <div className="flex min-h-44 flex-col justify-center px-5 py-6 sm:min-h-48 sm:px-8 sm:py-8">
+      <div className="flex min-h-32 flex-col justify-center px-4 py-5 sm:min-h-44 sm:px-8 sm:px-8 sm:py-8">
         <span className="inline-flex w-fit items-center gap-2 rounded-full border border-hero-border bg-hero-surface px-3 py-1.5 text-xs text-hero-foreground backdrop-blur-sm">
           <ShieldCheck className="size-3.5 text-primary" /> {t("trusted")}
         </span>
@@ -104,12 +106,23 @@ function HomePage() {
   const { t, language } = useSitePreferences();
   const tx = (k: UiKey) => uiText(language, k);
 
-  const [selected, setSelected] = useState<string | null>(null);
+  const { cat } = Route.useSearch();
+  const navigate = useNavigate();
   const [limit, setLimit] = useState(16);
   const productsStartRef = useRef<HTMLDivElement>(null);
 
   const all = useMemo(() => products ?? [], [products]);
-  const list = categories ?? [];
+  const list = useMemo(() => categories ?? [], [categories]);
+
+  const selected = useMemo(() => (cat ? list.find((c) => c.slug === cat)?.id ?? null : null), [cat, list]);
+  const setSelected = (id: string | null) => {
+    const slug = id ? list.find((c) => c.id === id)?.slug : undefined;
+    navigate({ to: "/", search: (slug ? { cat: slug } : {}) as never });
+  };
+
+  const selectedCat = list.find((c) => c.id === selected);
+  const parentId = selectedCat?.parent_id ?? selected;
+  const subCategories = parentId ? list.filter((c) => c.parent_id === parentId) : [];
 
   const items = useMemo(() => {
     const childIds = list.filter((c) => c.parent_id === selected).map((c) => c.id);
@@ -134,12 +147,40 @@ function HomePage() {
 
   return (
     <SiteLayout>
-      <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-4 sm:py-6">
+      <div className="mx-auto w-full max-w-7xl px-3 py-4 pb-24 sm:px-4 sm:py-6 lg:pb-6">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[268px_minmax(0,1fr)]">
-          <CatalogueSidebar selected={selected} onSelect={handleCatalogueSelect} />
+          <div className="hidden lg:block">
+            <CatalogueSidebar selected={selected} onSelect={handleCatalogueSelect} />
+          </div>
 
           <div className="min-w-0 space-y-5">
-            {selected === null && <HeroBanner />}
+            {selected === null ? <HeroBanner /> : <div className="lg:hidden"><HeroBanner /></div>}
+
+            {subCategories.length > 0 && (
+              <div className="-mx-3 flex snap-x gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <button
+                  type="button"
+                  onClick={() => handleCatalogueSelect(parentId)}
+                  className={`shrink-0 snap-start rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    selected === parentId ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground"
+                  }`}
+                >
+                  {t("all")}
+                </button>
+                {subCategories.map((child) => (
+                  <button
+                    key={child.id}
+                    type="button"
+                    onClick={() => handleCatalogueSelect(child.id)}
+                    className={`shrink-0 snap-start rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                      selected === child.id ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground"
+                    }`}
+                  >
+                    {child.name}
+                  </button>
+                ))}
+              </div>
+            )}
 
             <div ref={productsStartRef} className="scroll-mt-24 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <span>
@@ -157,7 +198,7 @@ function HomePage() {
               <p className="py-20 text-center text-sm text-muted-foreground">{t("noServices")}</p>
             ) : (
               <>
-                <div className="grid grid-cols-1 gap-3 min-[520px]:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
                   {items.slice(0, limit).map((p) => (
                     <ProductCard key={p.id} product={p} />
                   ))}

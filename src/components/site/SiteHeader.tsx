@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Menu, Search, X } from "lucide-react";
+import { Search } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,6 @@ export function SiteHeader() {
   const { data: categories } = useQuery(categoriesQuery);
   const navigate = useNavigate();
   const [term, setTerm] = useState("");
-  const [openMenu, setOpenMenu] = useState(false);
   const [openSearch, setOpenSearch] = useState(false);
   const { t } = useSitePreferences();
 
@@ -28,18 +27,8 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
-      <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border border-border bg-background/85 px-3 shadow-lg backdrop-blur-md sm:gap-3 sm:px-4">
+      <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center lg:grid-cols-[auto_minmax(0,1fr)_auto] gap-2 rounded-2xl border border-border bg-background/85 px-3 shadow-lg backdrop-blur-md sm:gap-3 sm:px-4">
 
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label={t("menu")}
-          onClick={() => setOpenMenu((v) => !v)}
-          className="-ml-1 rounded-full text-muted-foreground lg:hidden"
-        >
-          {openMenu ? <X className="size-5" /> : <Menu className="size-5" />}
-        </Button>
 
         <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           {settings?.logo_url ? (
@@ -116,36 +105,6 @@ export function SiteHeader() {
         </form>
       )}
 
-      {openMenu && (
-        <div className="mx-auto mt-2 max-h-[calc(100vh-7rem)] w-full max-w-7xl overflow-y-auto rounded-2xl border border-border bg-popover px-4 py-3 shadow-lg lg:hidden">
-
-          {tree.map((cat) => (
-            <div key={cat.id} className="py-1">
-              <Link
-                to="/category/$slug"
-                params={{ slug: cat.slug }}
-                onClick={() => setOpenMenu(false)}
-                className="block py-1.5 text-sm font-medium"
-              >
-                {cat.name}
-              </Link>
-              <div className="ml-3 border-l border-border pl-3">
-                {cat.children.map((child) => (
-                  <Link
-                    key={child.id}
-                    to="/category/$slug"
-                    params={{ slug: child.slug }}
-                    onClick={() => setOpenMenu(false)}
-                    className="block py-1 text-sm text-muted-foreground"
-                  >
-                    {child.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
     </header>
   );
 }

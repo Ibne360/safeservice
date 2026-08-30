@@ -33,14 +33,14 @@ export function ProductCard({ product }: { product: Product }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 p-3">
-        <h3 className="line-clamp-2 min-h-10 font-display text-sm font-semibold leading-5 group-hover:text-primary">{product.title}</h3>
+      <div className="flex flex-1 flex-col gap-1 p-2 sm:gap-1.5 sm:p-3">
+        <h3 className="line-clamp-2 min-h-8 font-display text-xs font-semibold leading-4 sm:min-h-10 sm:text-sm sm:leading-5 group-hover:text-primary">{product.title}</h3>
         {product.short_description && (
           <p className="line-clamp-1 text-xs text-muted-foreground">{product.short_description}</p>
         )}
-        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-          <span className="truncate text-xs font-semibold text-primary">{t("priceContact")}</span>
-          <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground group-hover:border-primary/50 group-hover:text-primary">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-1.5 sm:pt-2">
+          <span className="truncate text-[11px] font-semibold text-primary sm:text-xs">{t("priceContact")}</span>
+          <span className="hidden shrink-0 rounded-full border border-border px-2.5 py-1 text-[11px] sm:inline-block text-muted-foreground group-hover:border-primary/50 group-hover:text-primary">
             {t("details")}
           </span>
         </div>
