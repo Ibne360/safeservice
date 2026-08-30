@@ -19,7 +19,9 @@ function FlagImg({ iso, label, className }: { iso: string; label?: string; class
 
 export function SiteControls() {
   const { language, setLanguage, theme, setTheme, t } = useSitePreferences();
-  const current = LANGUAGES.find((item) => item.code === language) ?? LANGUAGES[0];
+  const current = LANGUAGES.find((item) => item.code === language);
+
+  if (!current) return null;
 
   return (
     <div className="flex shrink-0 items-center gap-0.5">
