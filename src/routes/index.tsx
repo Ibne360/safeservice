@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { CatalogueSidebar } from "@/components/site/CatalogueSidebar";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -55,15 +55,15 @@ function HeroBanner() {
         </picture>
       )}
       <div className={`absolute inset-0 -z-10 ${banner?.image_url ? "bg-hero-overlay" : "bg-hero-fallback"}`} />
-      <div className="flex min-h-56 flex-col justify-center px-5 py-10 sm:min-h-64 sm:px-10 sm:py-14">
+      <div className="flex min-h-44 flex-col justify-center px-5 py-6 sm:min-h-48 sm:px-8 sm:py-8">
         <span className="inline-flex w-fit items-center gap-2 rounded-full border border-hero-border bg-hero-surface px-3 py-1.5 text-xs text-hero-foreground backdrop-blur-sm">
           <ShieldCheck className="size-3.5 text-primary" /> {t("trusted")}
         </span>
-        <h1 className="mt-4 max-w-2xl font-display text-2xl font-bold leading-tight text-hero-strong sm:text-4xl">
+        <h1 className="mt-3 max-w-2xl font-display text-2xl font-bold leading-tight text-hero-strong sm:text-3xl">
           {banner?.title ?? t("heroTitle")}
         </h1>
         <p className="mt-3 max-w-xl text-sm text-hero-foreground sm:text-base">{banner?.subtitle ?? t("heroSubtitle")}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           {banner?.primary_button_label && banner.primary_button_url ? (
             <a
               href={banner.primary_button_url}
@@ -106,6 +106,7 @@ function HomePage() {
 
   const [selected, setSelected] = useState<string | null>(null);
   const [limit, setLimit] = useState(16);
+  const productsStartRef = useRef<HTMLDivElement>(null);
 
   const all = useMemo(() => products ?? [], [products]);
   const list = categories ?? [];
@@ -122,16 +123,25 @@ function HomePage() {
 
   const topLevel = list.filter((c) => !c.parent_id);
 
+  const handleCatalogueSelect = (categoryId: string | null) => {
+    setSelected(categoryId);
+    if (categoryId) {
+      window.requestAnimationFrame(() => {
+        productsStartRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  };
+
   return (
     <SiteLayout>
       <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-4 sm:py-6">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[268px_minmax(0,1fr)]">
-          <CatalogueSidebar selected={selected} onSelect={setSelected} />
+          <CatalogueSidebar selected={selected} onSelect={handleCatalogueSelect} />
 
           <div className="min-w-0 space-y-5">
-            <HeroBanner />
+            {selected === null && <HeroBanner />}
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+            <div ref={productsStartRef} className="scroll-mt-24 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <span>
                 <strong className="text-foreground">{items.length}</strong> {tx("productsCount")}
               </span>

@@ -1,6 +1,22 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ChevronRight, Grid2x2, Headphones, MessageCircle, ShieldCheck } from "lucide-react";
+import {
+  BadgeCheck,
+  Boxes,
+  ChevronRight,
+  CircleDollarSign,
+  Crown,
+  Grid2x2,
+  Headphones,
+  Landmark,
+  Mail,
+  Megaphone,
+  MessageCircle,
+  Sparkles,
+  Star,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { useState } from "react";
 
 import {
@@ -14,6 +30,23 @@ import {
 import { useRecentViews } from "@/lib/recent-views";
 import { useSitePreferences } from "@/lib/site-preferences";
 import { uiText } from "@/lib/ui-text";
+
+const categoryIcons: Array<{ terms: string[]; icon: LucideIcon }> = [
+  { terms: ["subscription", "সাবস্ক্রিপশন"], icon: Crown },
+  { terms: ["service", "সার্ভিস", "design", "ডিজাইন"], icon: Sparkles },
+  { terms: ["email", "ইমেইল", "mail"], icon: Mail },
+  { terms: ["social", "সোশ্যাল"], icon: Users },
+  { terms: ["ads", "advert", "বিজ্ঞাপন"], icon: Megaphone },
+  { terms: ["review", "রিভিউ"], icon: Star },
+  { terms: ["bank", "ব্যাংক"], icon: Landmark },
+  { terms: ["account", "অ্যাকাউন্ট"], icon: BadgeCheck },
+  { terms: ["payment", "পেমেন্ট"], icon: CircleDollarSign },
+];
+
+function iconForCategory(category: Category): LucideIcon {
+  const searchable = `${category.name} ${category.slug}`.toLocaleLowerCase();
+  return categoryIcons.find(({ terms }) => terms.some((term) => searchable.includes(term)))?.icon ?? Boxes;
+}
 
 export function CatalogueSidebar({
   selected,
@@ -44,8 +77,6 @@ export function CatalogueSidebar({
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .slice(0, 4);
 
-  const rules = [tx("ruleDirect"), tx("ruleReplace"), tx("ruleDelivery"), tx("ruleGenuine")];
-
   return (
     <aside className="flex w-full flex-col gap-3 self-start lg:sticky lg:top-24 lg:pb-6">
       <nav className="rounded-xl border border-border bg-card p-2.5">
@@ -68,6 +99,7 @@ export function CatalogueSidebar({
           {tree.map((cat) => {
             const isOpen = open[cat.id] ?? false;
             const active = selected === cat.id;
+            const CategoryIcon = iconForCategory(cat);
             return (
               <div key={cat.id}>
                 <div
@@ -78,11 +110,12 @@ export function CatalogueSidebar({
                   <button
                     type="button"
                     onClick={() => onSelect(cat.id)}
-                     className={`min-w-0 flex-1 truncate px-2.5 py-1.5 text-start text-sm ${
+                     className={`flex min-w-0 flex-1 items-center gap-2 truncate px-2.5 py-1.5 text-start text-sm ${
                       active ? "font-medium text-primary" : "text-foreground"
                     }`}
                   >
-                    {cat.name}
+                    <CategoryIcon className="size-4 shrink-0" />
+                    <span className="truncate">{cat.name}</span>
                   </button>
                   <span className="shrink-0 text-xs text-muted-foreground">{countFor(cat)}</span>
                   {cat.children.length > 0 && (
@@ -102,6 +135,7 @@ export function CatalogueSidebar({
                   <div className="ml-4 border-s border-border ps-2">
                     {cat.children.map((child) => {
                       const childActive = selected === child.id;
+                      const ChildIcon = iconForCategory(child);
                       return (
                         <button
                           key={child.id}
@@ -111,7 +145,7 @@ export function CatalogueSidebar({
                             childActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                           }`}
                         >
-                          <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
+                          <ChildIcon className="size-3.5 shrink-0" />
                           <span className="min-w-0 flex-1 truncate text-start">{child.name}</span>
                           <span className="shrink-0 text-xs text-muted-foreground">
                             {all.filter((p) => p.category_id === child.id).length}
@@ -154,21 +188,6 @@ export function CatalogueSidebar({
             ))}
           </div>
         )}
-      </section>
-
-      <section className="rounded-xl border border-border bg-card p-3">
-        <p className="flex items-center gap-2 text-sm font-semibold">
-          <ShieldCheck className="size-4 text-primary" />
-          {tx("rulesGuarantee")}
-        </p>
-        <ul className="mt-2 space-y-1.5">
-          {rules.map((r) => (
-            <li key={r} className="flex gap-2 text-xs leading-relaxed text-muted-foreground">
-              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary/70" />
-              {r}
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="rounded-xl border border-border bg-surface p-3">
