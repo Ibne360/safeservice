@@ -12,9 +12,8 @@ import { useSitePreferences } from "@/lib/site-preferences";
 import { uiText, type UiKey } from "@/lib/ui-text";
 
 export const Route = createFileRoute("/")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    cat: typeof search.cat === "string" ? search.cat : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { cat?: string } =>
+    typeof search["cat"] === "string" ? { cat: search["cat"] } : {},
   head: () => ({
     meta: [
       { title: "Safe Service — বিশ্বস্ত ডিজিটাল সার্ভিস ও সাবস্ক্রিপশন" },
