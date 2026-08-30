@@ -64,7 +64,7 @@ function ProductPage() {
 
   return (
     <SiteLayout>
-      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+      <div className="mx-auto w-full max-w-7xl px-3 py-5 sm:px-5 sm:py-7 lg:px-6 lg:py-10">
         <nav className="overflow-hidden text-ellipsis whitespace-nowrap text-xs text-muted-foreground">
           <Link to="/" className="hover:text-primary">
             {t("home")}
@@ -81,9 +81,9 @@ function ProductPage() {
           <span className="text-foreground">{product.title}</span>
         </nav>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <div className="overflow-hidden rounded-2xl border border-border bg-surface-2">
+        <div className="mt-4 grid items-start gap-6 sm:mt-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="mx-auto w-full max-w-xl md:sticky md:top-24">
+            <div className="overflow-hidden rounded-xl border border-border bg-surface-2 sm:rounded-2xl">
               {images[active] ? (
                 <img src={images[active]} alt={product.title} className="aspect-[4/3] w-full object-cover" />
               ) : (
@@ -93,12 +93,12 @@ function ProductPage() {
               )}
             </div>
             {images.length > 1 && (
-              <div className="mt-3 flex gap-3 overflow-x-auto">
+              <div className="mt-2.5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {images.map((img, i) => (
                   <Button type="button" variant="ghost"
                     key={img}
                     onClick={() => setActive(i)}
-                    className={`size-20 shrink-0 overflow-hidden rounded-xl border p-0 ${i === active ? "border-primary" : "border-border"}`}
+                    className={`size-14 shrink-0 overflow-hidden rounded-lg border p-0 sm:size-16 lg:size-20 ${i === active ? "border-primary" : "border-border"}`}
                   >
                     <img src={img} alt="" className="size-full object-cover" />
                   </Button>
@@ -107,21 +107,21 @@ function ProductPage() {
             )}
           </div>
 
-          <div>
+          <div className="min-w-0 md:pt-1 lg:pt-3">
             {product.badge && (
               <span className="rounded-full bg-highlight px-2.5 py-1 text-[11px] font-semibold text-highlight-foreground">
                 {product.badge}
               </span>
             )}
-            <h1 className="mt-3 break-words font-display text-3xl font-bold leading-tight sm:text-4xl">{product.title}</h1>
-            {product.short_description && <p className="mt-3 text-muted-foreground">{product.short_description}</p>}
+            <h1 className="mt-2.5 break-words font-display text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">{product.title}</h1>
+            {product.short_description && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">{product.short_description}</p>}
 
-            <div className="mt-6">
-              <span className="font-display text-xl font-semibold text-primary">{t("priceContact")}</span>
+            <div className="mt-4 sm:mt-5">
+              <span className="font-display text-lg font-semibold text-primary sm:text-xl">{t("priceContact")}</span>
             </div>
             {product.price_note && <p className="mt-1 text-xs text-muted-foreground">{product.price_note}</p>}
 
-            <div className="mt-6 space-y-2 text-sm text-muted-foreground">
+            <div className="mt-4 space-y-2.5 border-y border-border py-4 text-sm leading-relaxed text-muted-foreground sm:mt-5">
               {product.delivery_time && (
                 <p className="flex items-center gap-2">
                   <Clock className="size-4 shrink-0 text-primary" /> {t("delivery")}: {product.delivery_time}
@@ -132,42 +132,40 @@ function ProductPage() {
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
-              >
-                <MessageCircle className="size-4" /> {t("messageOrder")}
-              </a>
-              {settings?.contact_telegram && (
-                <a
-                  href={`https://t.me/${settings.contact_telegram.replace(/^@/, "").replace("https://t.me/", "")}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold hover:border-primary/60 hover:text-primary"
-                >
-                  <Send className="size-4" /> Telegram
+            <div className="mt-5 grid gap-2.5 sm:flex sm:flex-wrap lg:mt-6">
+              <Button asChild className="w-full rounded-full sm:w-auto">
+                <a href={href} target="_blank" rel="noreferrer">
+                  <MessageCircle className="size-4" /> {t("messageOrder")}
                 </a>
+              </Button>
+              {settings?.contact_telegram && (
+                <Button asChild variant="outline" className="w-full rounded-full sm:w-auto">
+                  <a
+                    href={`https://t.me/${settings.contact_telegram.replace(/^@/, "").replace("https://t.me/", "")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Send className="size-4" /> Telegram
+                  </a>
+                </Button>
               )}
             </div>
           </div>
         </div>
 
-        <div className="mt-14 border-t border-border pt-8">
-          <div className="flex gap-2 overflow-x-auto pb-1">
+        <div className="mt-9 border-t border-border pt-6 sm:mt-12 sm:pt-8 lg:mt-14">
+          <div className="inline-flex max-w-full gap-1 overflow-x-auto rounded-lg bg-surface-2 p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {(["description", "additional"] as const).map((tabName) => (
               <Button type="button" variant="ghost"
                 key={tabName}
                 onClick={() => setTab(tabName)}
-                className={`shrink-0 rounded-full px-4 py-2 text-sm ${tab === tabName ? "bg-secondary text-foreground" : "text-muted-foreground"}`}
+                className={`h-8 shrink-0 rounded-md px-3 text-xs sm:px-4 sm:text-sm ${tab === tabName ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"}`}
               >
                 {t(tabName)}
               </Button>
             ))}
           </div>
-          <div className="mt-5 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+          <div className="mt-4 max-w-3xl whitespace-pre-line text-sm leading-7 text-muted-foreground sm:mt-5">
             {tab === "description"
               ? (product.description ?? t("comingSoon"))
               : (product.additional_info ?? t("noAdditional"))}
@@ -175,9 +173,9 @@ function ProductPage() {
         </div>
 
         {related.length > 0 && (
-          <section className="mt-16 border-t border-border pt-10">
-            <h2 className="font-display text-2xl font-semibold">{t("related")}</h2>
-            <div className="mt-6 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          <section className="mt-10 border-t border-border pt-7 sm:mt-14 sm:pt-9">
+            <h2 className="font-display text-xl font-semibold sm:text-2xl">{t("related")}</h2>
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
               {related.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
