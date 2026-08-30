@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Grid2x2 } from "lucide-react";
 
 import { iconForCategory } from "@/lib/category-icons";
 import { categoriesQuery } from "@/lib/site-data";
@@ -16,8 +15,7 @@ export function BottomNav() {
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur-md lg:hidden">
-      <div className="flex snap-x gap-0.5 overflow-x-auto px-1.5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <NavItem to={null} label="All" active={pathname === "/" && !activeSlug} Icon={Grid2x2} />
+      <div className="flex w-full justify-between px-1 py-1.5">
         {top.map((cat) => (
           <NavItem
             key={cat.id}
@@ -38,7 +36,7 @@ function NavItem({
   active,
   Icon,
 }: {
-  to: string | null;
+  to: string;
   label: string;
   active: boolean;
   Icon: React.ComponentType<{ className?: string }>;
@@ -46,13 +44,13 @@ function NavItem({
   return (
     <Link
       to="/"
-      search={to ? ({ cat: to } as never) : ({} as never)}
-      className={`flex min-w-[4.25rem] shrink-0 snap-start flex-col items-center gap-0.5 rounded-lg px-1.5 py-1 text-[10px] font-medium transition-colors ${
+      search={{ cat: to } as never}
+      className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-1 text-[10px] font-medium transition-colors ${
         active ? "bg-primary/10 text-primary" : "text-muted-foreground"
       }`}
     >
-      <Icon className="size-[18px]" />
-      <span className="max-w-[4.5rem] truncate">{label}</span>
+      <Icon className="size-[18px] shrink-0" />
+      <span className="w-full truncate text-center leading-none">{label}</span>
     </Link>
   );
 }
