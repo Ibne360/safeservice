@@ -5,6 +5,7 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { categoriesQuery, productsQuery } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
+import { useAutoTranslate } from "@/lib/auto-translate";
 import { Button } from "@/components/ui/button";
 
 type ServicesSearch = { q?: string | undefined; category?: string | undefined };
@@ -37,6 +38,7 @@ function ServicesPage() {
   const { data: products } = useQuery(productsQuery);
   const { data: categories } = useQuery(categoriesQuery);
   const { t } = useSitePreferences();
+  const { tr } = useAutoTranslate();
 
   const term = (q ?? "").toLowerCase();
   const items = (products ?? []).filter((p) => {
@@ -70,7 +72,7 @@ function ServicesPage() {
                 onClick={() => navigate({ search: { q, category: c.slug } as never })}
                 className={`rounded-full ${category === c.slug ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}
               >
-                {c.name}
+                {tr(c.name)}
               </Button>
             ))}
         </div>

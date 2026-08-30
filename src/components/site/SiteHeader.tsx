@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { categoriesQuery, categoryTree, settingsQuery } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
+import { useAutoTranslate } from "@/lib/auto-translate";
 import { BrandMark } from "./BrandMark";
 import { SiteControls } from "./SiteControls";
 
@@ -16,6 +17,7 @@ export function SiteHeader() {
   const [term, setTerm] = useState("");
   const [openSearch, setOpenSearch] = useState(false);
   const { t } = useSitePreferences();
+  const { tr } = useAutoTranslate();
 
   const tree = categoryTree((categories ?? []).filter((c) => c.show_in_menu));
 
@@ -49,7 +51,7 @@ export function SiteHeader() {
                 activeProps={{ className: "bg-primary/10 text-primary" }}
 
               >
-                {cat.name}
+                {tr(cat.name)}
               </Link>
               {cat.children.length > 0 && (
                 <div className="invisible absolute left-0 top-full z-50 min-w-48 translate-y-1 rounded-xl border border-border bg-popover p-1.5 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
@@ -60,7 +62,7 @@ export function SiteHeader() {
                       params={{ slug: child.slug }}
                       className="block rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
                     >
-                      {child.name}
+                      {tr(child.name)}
                     </Link>
                   ))}
                 </div>

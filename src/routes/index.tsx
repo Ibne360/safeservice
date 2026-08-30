@@ -7,6 +7,7 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { bannersQuery, categoriesQuery, productsQuery, type Product } from "@/lib/site-data";
+import { useAutoTranslate } from "@/lib/auto-translate";
 import { useSitePreferences } from "@/lib/site-preferences";
 import { uiText, type UiKey } from "@/lib/ui-text";
 
@@ -77,7 +78,8 @@ function HomePage() {
   const { data: categories } = useQuery(categoriesQuery);
   const { data: products } = useQuery(productsQuery);
   const { t, language } = useSitePreferences();
-  const tx = (k: UiKey) => uiText(language, k);
+  const { tr } = useAutoTranslate();
+  const tx = (k: UiKey) => tr(uiText(language, k));
 
   const { cat } = Route.useSearch();
   const navigate = useNavigate();
@@ -149,7 +151,7 @@ function HomePage() {
                       selected === child.id ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground"
                     }`}
                   >
-                    {child.name}
+                    {tr(child.name)}
                   </button>
                 ))}
               </div>
