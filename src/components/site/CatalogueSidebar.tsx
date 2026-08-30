@@ -15,6 +15,7 @@ import {
 import { useRecentViews } from "@/lib/recent-views";
 import { useSitePreferences } from "@/lib/site-preferences";
 import { uiText } from "@/lib/ui-text";
+import { useAutoTranslate } from "@/lib/auto-translate";
 
 export function CatalogueSidebar({
   selected,
@@ -27,6 +28,7 @@ export function CatalogueSidebar({
   const { data: products } = useQuery(productsQuery);
   const { data: settings } = useQuery(settingsQuery);
   const { language } = useSitePreferences();
+  const { tr } = useAutoTranslate();
   const recentSlugs = useRecentViews();
 
   const list = categories ?? [];
@@ -76,7 +78,7 @@ export function CatalogueSidebar({
                 }`}
               >
                 <CategoryIcon className="size-4 shrink-0" />
-                <span className="min-w-0 flex-1 truncate text-start">{cat.name}</span>
+                <span className="min-w-0 flex-1 truncate text-start">{tr(cat.name)}</span>
                 <span className="w-6 shrink-0 text-end text-xs tabular-nums text-muted-foreground">{countFor(cat)}</span>
               </button>
             );
@@ -106,7 +108,7 @@ export function CatalogueSidebar({
                     p.title.charAt(0)
                   )}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-xs text-foreground">{p.title}</span>
+                <span className="min-w-0 flex-1 truncate text-xs text-foreground">{tr(p.title)}</span>
               </Link>
             ))}
           </div>

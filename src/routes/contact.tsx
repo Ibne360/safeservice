@@ -5,6 +5,7 @@ import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { contactHref, settingsQuery } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
+import { useAutoTranslate } from "@/lib/auto-translate";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const { data: settings } = useQuery(settingsQuery);
   const { t } = useSitePreferences();
+  const { tr } = useAutoTranslate();
 
   const channels = [
     settings?.contact_whatsapp && {
@@ -84,7 +86,7 @@ function ContactPage() {
 
         {settings?.contact_address && (
           <p className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPin className="size-4 text-primary" /> {settings.contact_address}
+            <MapPin className="size-4 text-primary" /> {tr(settings.contact_address)}
           </p>
         )}
       </div>

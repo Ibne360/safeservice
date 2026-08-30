@@ -3,9 +3,11 @@ import { Link, useRouterState } from "@tanstack/react-router";
 
 import { iconForCategory } from "@/lib/category-icons";
 import { categoriesQuery } from "@/lib/site-data";
+import { useAutoTranslate } from "@/lib/auto-translate";
 
 export function BottomNav() {
   const { data: categories } = useQuery(categoriesQuery);
+  const { tr } = useAutoTranslate();
   const { pathname, search } = useRouterState({
     select: (s) => ({ pathname: s.location.pathname, search: s.location.search as { cat?: string } }),
   });
@@ -20,7 +22,7 @@ export function BottomNav() {
           <NavItem
             key={cat.id}
             to={cat.slug}
-            label={cat.name}
+            label={tr(cat.name)}
             active={activeSlug === cat.slug}
             Icon={iconForCategory(cat)}
           />

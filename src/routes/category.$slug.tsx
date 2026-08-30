@@ -7,6 +7,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { categoriesQuery, productsQuery } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
+import { useAutoTranslate } from "@/lib/auto-translate";
 
 export const Route = createFileRoute("/category/$slug")({
   head: ({ params }) => {
@@ -30,6 +31,7 @@ function CategoryPage() {
   const { data: categories } = useQuery(categoriesQuery);
   const { data: products } = useQuery(productsQuery);
   const { t } = useSitePreferences();
+  const { tr } = useAutoTranslate();
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
 
   const category = (categories ?? []).find((c) => c.slug === slug);
@@ -54,8 +56,8 @@ function CategoryPage() {
           <div className="mx-auto flex min-h-72 w-full max-w-7xl items-center px-4 py-12 sm:min-h-80 sm:px-6">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold uppercase text-primary">Digital advertising</p>
-              <h1 className="mt-3 font-display text-4xl font-bold text-hero-strong sm:text-5xl">{category.name}</h1>
-              {category.description && <p className="mt-3 text-sm leading-relaxed text-hero-foreground sm:text-base">{category.description}</p>}
+              <h1 className="mt-3 font-display text-4xl font-bold text-hero-strong sm:text-5xl">{tr(category.name)}</h1>
+              {category.description && <p className="mt-3 text-sm leading-relaxed text-hero-foreground sm:text-base">{tr(category.description)}</p>}
             </div>
           </div>
         </section>
@@ -65,10 +67,10 @@ function CategoryPage() {
           <Link to="/" className="hover:text-primary">
             {t("home")}
           </Link>{" "}
-          / <span className="text-foreground">{category?.name ?? slug}</span>
+          / <span className="text-foreground">{category ? tr(category.name) : slug}</span>
         </nav>
-        {!category?.image_url && <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl">{category?.name ?? slug}</h1>}
-        {!category?.image_url && category?.description && <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{category.description}</p>}
+        {!category?.image_url && <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl">{category ? tr(category.name) : slug}</h1>}
+        {!category?.image_url && category?.description && <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{tr(category.description)}</p>}
 
         {children.length > 0 && (
           <div className="mt-6 flex flex-wrap gap-2" aria-label="Service categories">
@@ -78,7 +80,7 @@ function CategoryPage() {
               onClick={() => setSelectedCategoryId(null)}
               className="rounded-full"
             >
-              সব
+              {t("all")}
             </Button>
             {children.map((c) => (
               <Button
@@ -88,7 +90,7 @@ function CategoryPage() {
                 onClick={() => setSelectedCategoryId(c.id)}
                 className="rounded-full"
               >
-                {c.name}
+                {tr(c.name)}
               </Button>
             ))}
           </div>

@@ -2,10 +2,12 @@ import { Link } from "@tanstack/react-router";
 
 import { productImages, type Product } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
+import { useAutoTranslate } from "@/lib/auto-translate";
 
 export function ProductCard({ product }: { product: Product }) {
   const image = productImages(product)[0];
   const { t } = useSitePreferences();
+  const { tr } = useAutoTranslate();
 
   return (
     <Link
@@ -28,15 +30,15 @@ export function ProductCard({ product }: { product: Product }) {
         )}
         {product.badge && (
           <span className="absolute left-2 top-2 rounded-full bg-highlight px-2 py-0.5 text-[10px] font-semibold text-highlight-foreground">
-            {product.badge}
+            {tr(product.badge)}
           </span>
         )}
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-2 sm:gap-1.5 sm:p-3">
-        <h3 className="line-clamp-2 min-h-8 font-display text-xs font-semibold leading-4 sm:min-h-10 sm:text-sm sm:leading-5 group-hover:text-primary">{product.title}</h3>
+        <h3 className="line-clamp-2 min-h-8 font-display text-xs font-semibold leading-4 sm:min-h-10 sm:text-sm sm:leading-5 group-hover:text-primary">{tr(product.title)}</h3>
         {product.short_description && (
-          <p className="line-clamp-1 text-xs text-muted-foreground">{product.short_description}</p>
+          <p className="line-clamp-1 text-xs text-muted-foreground">{tr(product.short_description)}</p>
         )}
         <div className="mt-auto flex items-center justify-between gap-2 pt-1.5 sm:pt-2">
           <span className="truncate text-[11px] font-semibold text-primary sm:text-xs">{t("priceContact")}</span>

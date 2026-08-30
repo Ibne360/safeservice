@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { Toaster } from "../components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SitePreferencesProvider } from "../lib/site-preferences";
+import { AutoTranslateProvider } from "../lib/auto-translate";
 
 
 function NotFoundComponent() {
@@ -132,9 +133,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <SitePreferencesProvider>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-        <Toaster position="top-center" />
+        <AutoTranslateProvider>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+          <Toaster position="top-center" />
+        </AutoTranslateProvider>
       </SitePreferencesProvider>
     </QueryClientProvider>
   );
