@@ -94,7 +94,7 @@ export function SiteFooter() {
 
       {/* Bottom bar — hidden on mobile */}
       <div className="hidden border-t border-border/70 sm:block">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-1 px-4 py-3.5 text-center text-[11px] text-muted-foreground sm:flex-row sm:px-6 sm:text-start">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-1 px-4 pb-20 pt-3.5 text-center text-[11px] text-muted-foreground sm:flex-row sm:px-6 sm:text-start lg:pb-3.5">
           <p className="max-w-full">{tr(settings?.copyright_text)}</p>
           <p>
             Powered by <span className="text-foreground">{settings?.site_name ?? "Safe Service"}</span>

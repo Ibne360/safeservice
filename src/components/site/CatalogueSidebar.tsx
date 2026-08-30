@@ -34,7 +34,7 @@ export function CatalogueSidebar({
   const list = categories ?? [];
   const all = products ?? [];
   const tree = categoryTree(list);
-  const tx = (k: Parameters<typeof uiText>[1]) => uiText(language, k);
+  const tx = (k: Parameters<typeof uiText>[1]) => tr(uiText(language, k));
 
   const countFor = (cat: Category & { children?: Category[] }) => {
     const ids = [cat.id, ...(cat.children ?? []).map((c) => c.id)];
