@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 
-import { categoriesQuery, pagesQuery, settingsQuery } from "@/lib/site-data";
+import { categoriesQuery, contactHref, pagesQuery, settingsQuery } from "@/lib/site-data";
 import { useAutoTranslate } from "@/lib/auto-translate";
 import { useSitePreferences } from "@/lib/site-preferences";
 
@@ -28,8 +28,15 @@ export function SiteFooter() {
           <h4 className="text-xs font-semibold uppercase text-muted-foreground sm:text-sm">{t("getInTouch")}</h4>
           <ul className="mt-3 space-y-2.5 text-sm text-foreground/80 sm:mt-4">
             {settings?.contact_whatsapp && (
-              <li className="flex min-w-0 items-center gap-2 break-all">
-                <MessageCircle className="size-4 shrink-0 text-primary" /> {settings.contact_whatsapp}
+              <li>
+                <a
+                  href={contactHref(settings)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex min-w-0 items-center gap-2 break-all hover:text-primary"
+                >
+                  <MessageCircle className="size-4 shrink-0 text-primary" /> {settings.contact_whatsapp}
+                </a>
               </li>
             )}
             {settings?.contact_telegram && (
@@ -38,8 +45,13 @@ export function SiteFooter() {
               </li>
             )}
             {settings?.contact_email && (
-              <li className="flex min-w-0 items-center gap-2 break-all">
-                <Mail className="size-4 shrink-0 text-primary" /> {settings.contact_email}
+              <li>
+                <a
+                  href={`mailto:${settings.contact_email}`}
+                  className="flex min-w-0 items-center gap-2 break-all hover:text-primary"
+                >
+                  <Mail className="size-4 shrink-0 text-primary" /> {settings.contact_email}
+                </a>
               </li>
             )}
             {settings?.contact_phone && (
