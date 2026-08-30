@@ -11,7 +11,7 @@ export function ProductCard({ product }: { product: Product }) {
     <Link
       to="/product/$slug"
       params={{ slug: product.slug }}
-      className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card transition-all hover:-translate-y-0.5 hover:border-primary/50 soft-glow"
+      className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card transition-all hover:-translate-y-0.5 hover:border-primary/50 soft-glow"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-surface-2">
         {image ? (
@@ -27,20 +27,20 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         )}
         {product.badge && (
-          <span className="absolute left-3 top-3 rounded-full bg-highlight px-2.5 py-1 text-[11px] font-semibold text-highlight-foreground">
+          <span className="absolute left-2 top-2 rounded-full bg-highlight px-2 py-0.5 text-[10px] font-semibold text-highlight-foreground">
             {product.badge}
           </span>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="font-display text-base font-semibold leading-snug group-hover:text-primary">{product.title}</h3>
+      <div className="flex flex-1 flex-col gap-1.5 p-3">
+        <h3 className="line-clamp-2 min-h-10 font-display text-sm font-semibold leading-5 group-hover:text-primary">{product.title}</h3>
         {product.short_description && (
-          <p className="line-clamp-2 text-sm text-muted-foreground">{product.short_description}</p>
+          <p className="line-clamp-1 text-xs text-muted-foreground">{product.short_description}</p>
         )}
-        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-          <span className="text-sm font-medium text-primary">{t("priceContact")}</span>
-          <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground group-hover:border-primary/50 group-hover:text-primary">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+          <span className="truncate text-xs font-semibold text-primary">{t("priceContact")}</span>
+          <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground group-hover:border-primary/50 group-hover:text-primary">
             {t("details")}
           </span>
         </div>

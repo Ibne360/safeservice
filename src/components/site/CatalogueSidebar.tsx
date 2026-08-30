@@ -47,15 +47,15 @@ export function CatalogueSidebar({
   const rules = [tx("ruleDirect"), tx("ruleReplace"), tx("ruleDelivery"), tx("ruleGenuine")];
 
   return (
-    <aside className="flex w-full flex-col gap-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pb-6 lg:pr-1">
-      <nav className="rounded-2xl border border-border bg-card p-3">
-        <p className="px-2 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+    <aside className="flex w-full flex-col gap-3 self-start lg:sticky lg:top-24 lg:pb-6">
+      <nav className="rounded-xl border border-border bg-card p-2.5">
+        <p className="px-2 pb-1.5 pt-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
           {tx("catalogue")}
         </p>
         <button
           type="button"
           onClick={() => onSelect(null)}
-          className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+          className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
             selected === null ? "bg-primary/10 text-primary" : "text-foreground hover:bg-secondary"
           }`}
         >
@@ -64,21 +64,21 @@ export function CatalogueSidebar({
           <span className="shrink-0 text-xs text-muted-foreground">{all.length}</span>
         </button>
 
-        <div className="mt-1 space-y-0.5">
+        <div className="mt-0.5 space-y-px">
           {tree.map((cat) => {
             const isOpen = open[cat.id] ?? false;
             const active = selected === cat.id;
             return (
               <div key={cat.id}>
                 <div
-                  className={`flex items-center gap-1 rounded-xl pr-1 transition-colors ${
+                   className={`flex items-center gap-1 rounded-lg pr-1 transition-colors ${
                     active ? "bg-primary/10" : "hover:bg-secondary"
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => onSelect(cat.id)}
-                    className={`min-w-0 flex-1 truncate px-3 py-2 text-start text-sm ${
+                     className={`min-w-0 flex-1 truncate px-2.5 py-1.5 text-start text-sm ${
                       active ? "font-medium text-primary" : "text-foreground"
                     }`}
                   >
@@ -127,8 +127,8 @@ export function CatalogueSidebar({
         </div>
       </nav>
 
-      <section className="rounded-2xl border border-border bg-card p-3">
-        <p className="px-2 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+      <section className="rounded-xl border border-border bg-card p-2.5">
+        <p className="px-2 pb-1.5 pt-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
           {tx("recentlyViewed")}
         </p>
         {recent.length === 0 ? (
@@ -140,9 +140,9 @@ export function CatalogueSidebar({
                 key={p.id}
                 to="/product/$slug"
                 params={{ slug: p.slug }}
-                className="flex items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-secondary"
+                className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-secondary"
               >
-                <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-lg bg-surface-2 text-xs text-muted-foreground">
+                 <span className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-md bg-surface-2 text-xs text-muted-foreground">
                   {(Array.isArray(p.images) ? (p.images[0] as string | undefined) : undefined) ? (
                     <img src={(p.images as string[])[0]} alt="" className="size-full object-cover" />
                   ) : (
@@ -156,12 +156,12 @@ export function CatalogueSidebar({
         )}
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-4">
+      <section className="rounded-xl border border-border bg-card p-3">
         <p className="flex items-center gap-2 text-sm font-semibold">
           <ShieldCheck className="size-4 text-primary" />
           {tx("rulesGuarantee")}
         </p>
-        <ul className="mt-2.5 space-y-2">
+        <ul className="mt-2 space-y-1.5">
           {rules.map((r) => (
             <li key={r} className="flex gap-2 text-xs leading-relaxed text-muted-foreground">
               <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary/70" />
@@ -171,15 +171,15 @@ export function CatalogueSidebar({
         </ul>
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface p-4">
+      <section className="rounded-xl border border-border bg-surface p-3">
         <p className="flex items-center gap-2 text-sm font-semibold">
           <Headphones className="size-4 text-primary" />
           {tx("supportTitle")}
         </p>
-        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{tx("supportText")}</p>
+        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground max-[900px]:hidden lg:max-h-[800px]:hidden">{tx("supportText")}</p>
         <a
           href={contactHref(settings)}
-          className="mt-3 inline-flex min-h-9 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground"
+          className="mt-2.5 inline-flex min-h-8 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground"
         >
           <MessageCircle className="size-4" /> {tx("supportCta")}
         </a>
