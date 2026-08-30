@@ -105,19 +105,20 @@ export function SiteHeader() {
       </div>
 
       {openSearch && (
-        <form onSubmit={submit} className="border-t border-border px-4 py-3 lg:hidden">
+        <form onSubmit={submit} className="mx-auto mt-2 w-full max-w-7xl rounded-2xl border border-border bg-popover p-3 shadow-lg lg:hidden">
           <input
             value={term}
             onChange={(e) => setTerm(e.target.value)}
             placeholder={t("search")}
             aria-label="Search services"
-            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none placeholder:text-muted-foreground"
+            className="w-full rounded-full border border-border bg-surface px-4 py-2 text-sm outline-none placeholder:text-muted-foreground"
           />
         </form>
       )}
 
       {openMenu && (
-        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border px-4 py-3 lg:hidden">
+        <div className="mx-auto mt-2 max-h-[calc(100vh-7rem)] w-full max-w-7xl overflow-y-auto rounded-2xl border border-border bg-popover px-4 py-3 shadow-lg lg:hidden">
+
           {tree.map((cat) => (
             <div key={cat.id} className="py-1">
               <Link
