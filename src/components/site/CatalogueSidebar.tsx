@@ -176,7 +176,7 @@ export function CatalogueSidebar({
           <Headphones className="size-4 text-primary" />
           {tx("supportTitle")}
         </p>
-        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{tx("supportText")}</p>
+        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground max-[900px]:hidden lg:max-h-[800px]:hidden">{tx("supportText")}</p>
         <a
           href={contactHref(settings)}
           className="mt-2.5 inline-flex min-h-8 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground"

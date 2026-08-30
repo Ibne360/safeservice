@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CatalogueSidebar } from "@/components/site/CatalogueSidebar";
 import { ProductCard } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
 import { bannersQuery, categoriesQuery, productsQuery, type Product } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
 import { uiText } from "@/lib/ui-text";
@@ -30,8 +31,6 @@ export const Route = createFileRoute("/")({
   }),
   component: HomePage,
 });
-
-const INSTANT = /minute|মিনিট|instant|ইনস্ট্যান্ট|তাৎক্ষণিক/i;
 
 function HeroBanner() {
   const { data: banners } = useQuery(bannersQuery);
@@ -155,9 +154,9 @@ function HomePage() {
                 </div>
                 {items.length > limit && (
                   <div className="flex justify-center">
-                    <button type="button" className="rounded-full border border-border px-5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary" onClick={() => setLimit((l) => l + 16)}>
+                    <Button type="button" variant="outline" className="rounded-full" onClick={() => setLimit((l) => l + 16)}>
                       {t("viewAll")}
-                    </button>
+                    </Button>
                   </div>
                 )}
               </>
