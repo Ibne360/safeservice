@@ -14,6 +14,7 @@ import {
   settingsQuery,
 } from "@/lib/site-data";
 import { useSitePreferences } from "@/lib/site-preferences";
+import { useAutoTranslate } from "@/lib/auto-translate";
 import { useTrackView } from "@/lib/recent-views";
 
 
@@ -42,6 +43,7 @@ function ProductPage() {
   const [tab, setTab] = useState<"description" | "additional">("description");
   const [active, setActive] = useState(0);
   const { t } = useSitePreferences();
+  const { tr } = useAutoTranslate();
 
   const product = (products ?? []).find((p) => p.slug === slug);
   const category = (categories ?? []).find((c) => c.id === product?.category_id);
@@ -73,12 +75,12 @@ function ProductPage() {
             <>
               {" / "}
               <Link to="/category/$slug" params={{ slug: category.slug }} className="hover:text-primary">
-                {category.name}
+                {tr(category.name)}
               </Link>
             </>
           )}
           {" / "}
-          <span className="text-foreground">{product.title}</span>
+          <span className="text-foreground">{tr(product.title)}</span>
         </nav>
 
         <div className="mt-4 grid items-start gap-6 sm:mt-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
@@ -110,21 +112,21 @@ function ProductPage() {
           <div className="min-w-0 md:pt-1 lg:pt-3">
             {product.badge && (
               <span className="rounded-full bg-highlight px-2.5 py-1 text-[11px] font-semibold text-highlight-foreground">
-                {product.badge}
+                {tr(product.badge)}
               </span>
             )}
-            <h1 className="mt-2.5 break-words font-display text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">{product.title}</h1>
-            {product.short_description && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">{product.short_description}</p>}
+            <h1 className="mt-2.5 break-words font-display text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">{tr(product.title)}</h1>
+            {product.short_description && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">{tr(product.short_description)}</p>}
 
             <div className="mt-4 sm:mt-5">
               <span className="font-display text-lg font-semibold text-primary sm:text-xl">{t("priceContact")}</span>
             </div>
-            {product.price_note && <p className="mt-1 text-xs text-muted-foreground">{product.price_note}</p>}
+            {product.price_note && <p className="mt-1 text-xs text-muted-foreground">{tr(product.price_note)}</p>}
 
             <div className="mt-4 space-y-2.5 border-y border-border py-4 text-sm leading-relaxed text-muted-foreground sm:mt-5">
               {product.delivery_time && (
                 <p className="flex items-center gap-2">
-                  <Clock className="size-4 shrink-0 text-primary" /> {t("delivery")}: {product.delivery_time}
+                  <Clock className="size-4 shrink-0 text-primary" /> {t("delivery")}: {tr(product.delivery_time)}
                 </p>
               )}
               <p className="flex items-center gap-2">
@@ -167,8 +169,8 @@ function ProductPage() {
           </div>
           <div className="mt-4 max-w-3xl whitespace-pre-line text-sm leading-7 text-muted-foreground sm:mt-5">
             {tab === "description"
-              ? (product.description ?? t("comingSoon"))
-              : (product.additional_info ?? t("noAdditional"))}
+              ? (product.description ? tr(product.description) : t("comingSoon"))
+              : (product.additional_info ? tr(product.additional_info) : t("noAdditional"))}
           </div>
         </div>
 
