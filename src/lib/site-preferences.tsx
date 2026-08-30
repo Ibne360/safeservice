@@ -3,16 +3,18 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 export type Language = "bn" | "en" | "hi" | "ar" | "es" | "fr";
 export type Theme = "light" | "dark";
 
-export const LANGUAGES: { code: Language; label: string; flag: string; dir: "ltr" | "rtl" }[] = [
-  { code: "bn", label: "বাংলা", flag: "🇧🇩", dir: "ltr" },
-  { code: "en", label: "English", flag: "🇬🇧", dir: "ltr" },
-  { code: "hi", label: "हिन्दी", flag: "🇮🇳", dir: "ltr" },
-  { code: "ar", label: "العربية", flag: "🇸🇦", dir: "rtl" },
-  { code: "es", label: "Español", flag: "🇪🇸", dir: "ltr" },
-  { code: "fr", label: "Français", flag: "🇫🇷", dir: "ltr" },
+export const LANGUAGES: { code: Language; label: string; flag: string; iso: string; dir: "ltr" | "rtl" }[] = [
+  { code: "bn", label: "বাংলা", flag: "🇧🇩", iso: "bd", dir: "ltr" },
+  { code: "en", label: "English", flag: "🇬🇧", iso: "gb", dir: "ltr" },
+  { code: "hi", label: "हिन्दी", flag: "🇮🇳", iso: "in", dir: "ltr" },
+  { code: "ar", label: "العربية", flag: "🇸🇦", iso: "sa", dir: "rtl" },
+  { code: "es", label: "Español", flag: "🇪🇸", iso: "es", dir: "ltr" },
+  { code: "fr", label: "Français", flag: "🇫🇷", iso: "fr", dir: "ltr" },
 ];
 
-const DEFAULT_LANGUAGE = { code: "bn" as Language, label: "বাংলা", flag: "🇧🇩", dir: "ltr" as const };
+export const flagUrl = (iso: string) => `https://flagcdn.com/w80/${iso}.png`;
+
+const DEFAULT_LANGUAGE = { code: "bn" as Language, label: "বাংলা", flag: "🇧🇩", iso: "bd", dir: "ltr" as const };
 
 const messages = {
   bn: {

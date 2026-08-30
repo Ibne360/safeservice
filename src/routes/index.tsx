@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { CatalogueSidebar } from "@/components/site/CatalogueSidebar";
@@ -38,7 +37,6 @@ function HeroBanner() {
   const { data: banners } = useQuery(bannersQuery);
   const list = banners ?? [];
   const [index, setIndex] = useState(0);
-  const { t } = useSitePreferences();
 
   useEffect(() => {
     if (list.length < 2) return;
@@ -49,53 +47,28 @@ function HeroBanner() {
   const banner = list[index % Math.max(list.length, 1)];
 
   return (
-    <section className="relative isolate overflow-hidden rounded-3xl border border-border">
-      {banner?.image_url && (
-        <picture className="absolute inset-0 -z-20">
+    <section className="relative isolate overflow-hidden rounded-2xl border border-border">
+      {banner?.image_url ? (
+        <picture>
           {banner.mobile_image_url && <source media="(max-width: 639px)" srcSet={banner.mobile_image_url} />}
-          <img src={banner.image_url} alt="" className="size-full object-cover" />
+          <img src={banner.image_url} alt={banner.title ?? "Safe Service banner"} className="block h-auto w-full" />
         </picture>
+      ) : (
+        <div className="bg-hero-fallback h-20 w-full sm:h-28" />
       )}
-      <div className={`absolute inset-0 -z-10 ${banner?.image_url ? "bg-hero-overlay" : "bg-hero-fallback"}`} />
-      <div className="flex min-h-32 flex-col justify-center px-4 py-5 sm:min-h-44 sm:px-8 sm:px-8 sm:py-8">
-        <span className="inline-flex w-fit items-center gap-2 rounded-full border border-hero-border bg-hero-surface px-3 py-1.5 text-xs text-hero-foreground backdrop-blur-sm">
-          <ShieldCheck className="size-3.5 text-primary" /> {t("trusted")}
-        </span>
-        <h1 className="mt-3 max-w-2xl font-display text-2xl font-bold leading-tight text-hero-strong sm:text-3xl">
-          {banner?.title ?? t("heroTitle")}
-        </h1>
-        <p className="mt-3 max-w-xl text-sm text-hero-foreground sm:text-base">{banner?.subtitle ?? t("heroSubtitle")}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          {banner?.primary_button_label && banner.primary_button_url ? (
-            <a
-              href={banner.primary_button_url}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
-            >
-              {banner.primary_button_label} <ArrowRight className="size-4 rtl:rotate-180" />
-            </a>
-          ) : (
-            <Link
-              to="/services"
-              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
-            >
-              {t("services")} <ArrowRight className="size-4 rtl:rotate-180" />
-            </Link>
-          )}
-          {list.length > 1 && (
-            <div className="flex gap-1.5">
-              {list.map((b, i) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  aria-label={`Banner ${i + 1}`}
-                  onClick={() => setIndex(i)}
-                  className={`h-2 rounded-full transition-all ${i === index ? "w-8 bg-primary" : "w-3 bg-hero-foreground/40"}`}
-                />
-              ))}
-            </div>
-          )}
+      {list.length > 1 && (
+        <div className="absolute bottom-2 right-3 flex gap-1.5">
+          {list.map((b, i) => (
+            <button
+              key={b.id}
+              type="button"
+              aria-label={`Banner ${i + 1}`}
+              onClick={() => setIndex(i)}
+              className={`h-1.5 rounded-full transition-all ${i === index ? "w-5 bg-white" : "w-2 bg-white/50"}`}
+            />
+          ))}
         </div>
-      </div>
+      )}
     </section>
   );
 }
