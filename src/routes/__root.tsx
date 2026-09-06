@@ -41,9 +41,21 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  const isStaleChunk = /dynamically imported module|Importing a module script failed/i.test(
+    error?.message ?? "",
+  );
+
   useEffect(() => {
+    if (isStaleChunk) {
+      if (typeof window !== "undefined" && !sessionStorage.getItem("chunk-reload")) {
+        sessionStorage.setItem("chunk-reload", "1");
+        window.location.reload();
+      }
+      return;
+    }
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+  }, [error, isStaleChunk]);
+
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
